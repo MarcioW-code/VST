@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gerador de Propostas - VST Group</title>
+<style>
+  :root{
+    --vinho: #6d1f2e;
+    --vinho-escuro: #591825;
+    --vinho-claro: #f3e6e8;
+    --cinza-claro: #f6f6f6;
+    --cinza-borda: #e2e2e2;
+    --texto: #262223;
+    --verde-economia: #1f7a3d;
+    --muted:#6a6a6a;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:#e9e9e9;
+    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    color:var(--texto);
+  }
+
+  /* ==================================================================
+     FORMULÁRIO
+     ================================================================== */
+  .form-wrap{
+    max-width:800px;
+    margin:24px auto 0;
+    background:#fff;
+    border-radius:8px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.10);
+    padding:26px 30px 30px;
+  }
+  .form-wrap h1{
+    font-size:19px;
+    color:var(--vinho);
+    margin:0 0 4px;
+  }
+  .form-wrap .sub{
+    font-size:13px;
+    color:var(--muted);
+    margin:0 0 22px;
+  }
+  .campo{ display:flex; flex-direction:column; gap:5px; margin-bottom:14px; }
+  .campo label{ font-size:12.5px; font-weight:700; color:var(--texto); }
+  .campo label .opt{ font-weight:500; color:var(--muted); font-size:11.5px; }
+  .linha-campos{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .linha-campos.tres{ grid-template-columns:1fr 1fr 1fr; }
+  @media (max-width:600px){ .linha-campos, .linha-campos.tres{ grid-template-columns:1fr; } }
+
+  input[type=text], input[type=date], textarea{
+    font-family:inherit;
+    font-size:14px;
+    padding:9px 11px;
+    border:1px solid var(--cinza-borda);
+    border-radius:6px;
+    width:100%;
+    background:#fff;
+    color:var(--texto);
+  }
+  input:focus, textarea:focus{ outline:none; border-color:var(--vinho); box-shadow:0 0 0 3px var(--vinho-claro); }
+  textarea{ min-height:64px; resize:vertical; }
+
+  .secao-servico{
+    border:1px solid var(--cinza-borda);
+    border-radius:8px;
+    margin:20px 0;
+    overflow:hidden;
+  }
+  .secao-servico-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    background:var(--cinza-claro);
+  }
+  .secao-servico-head h2{ font-size:14.5px; margin:0; color:var(--texto); }
+  .secao-servico-body{ padding:16px; display:none; }
+  .secao-servico-body.show{ display:block; }
+
+  .toggle-row{ display:flex; gap:6px; }
+  .toggle-btn{
+    padding:7px 14px;
+    border:1px solid var(--cinza-borda);
+    border-radius:6px;
+    font-size:12.5px;
+    font-weight:700;
+    background:#fff;
+    color:var(--muted);
+    cursor:pointer;
+  }
+  .toggle-btn.active{ background:var(--vinho); border-color:var(--vinho); color:#fff; }
+
+  .linha-movel-card{
+    border:1px solid var(--cinza-borda);
+    border-radius:7px;
+    padding:12px 14px 14px;
+    background:#fafafa;
+    margin-bottom:10px;
+  }
+  .linha-movel-head{
+    display:flex; align-items:center; gap:8px; margin-bottom:8px;
+  }
+  .linha-movel-head .num{
+    width:20px;height:20px;border-radius:5px;background:var(--vinho);color:#fff;
+    font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;
+  }
+  .linha-movel-head .titulo{ font-size:12.5px; font-weight:700; flex:1; }
+  .linha-movel-head button{
+    border:none;background:none;color:var(--muted);cursor:pointer;font-size:14px;padding:2px 6px;
+  }
+  .linha-movel-head button:hover{ color:#c0392b; }
+  .linha-movel-grid{
+    display:grid; grid-template-columns:1.3fr 1fr 1fr 1fr 1fr; gap:8px;
+  }
+  @media (max-width:640px){ .linha-movel-grid{ grid-template-columns:1fr 1fr; } }
+  .linha-movel-grid label{ font-size:10.5px; font-weight:700; display:block; margin-bottom:3px; color:var(--muted); }
+  .linha-movel-grid input{ font-size:13px; padding:7px 8px; }
+
+  .btn-add-linha{
+    width:100%;
+    padding:10px;
+    border:1.5px dashed var(--cinza-borda);
+    border-radius:7px;
+    background:#fff;
+    color:var(--vinho);
+    font-weight:700;
+    font-size:12.5px;
+    cursor:pointer;
+  }
+  .btn-add-linha:hover{ border-color:var(--vinho); background:var(--vinho-claro); }
+  .contador-linhas{ font-size:11.5px; color:var(--muted); margin-top:6px; text-align:right; }
+
+  .btn-print-topo{
+    display:block;
+    max-width:800px;
+    margin:16px auto 0;
+    text-align:right;
+  }
+  .btn-print-topo button{
+    background:var(--vinho);
+    color:#fff;
+    border:none;
+    padding:11px 22px;
+    border-radius:6px;
+    font-size:13.5px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .btn-print-topo button:hover{ background:var(--vinho-escuro); }
+
+  /* ==================================================================
+     PRÉVIA DA PROPOSTA (mesmo layout do modelo original)
+     ================================================================== */
+  .folha{
+    max-width:800px;
+    margin:24px auto 60px;
+    background:#ffffff;
+    box-shadow:0 2px 10px rgba(0,0,0,0.12);
+  }
+  .cabecalho{
+    background:var(--vinho);
+    padding:22px 40px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#fff;
+  }
+  .logo-vst{display:flex; align-items:center; gap:10px;}
+  .logo-vst .marca{font-size:26px; font-weight:800; letter-spacing:1px;}
+  .logo-vst .sub{font-size:10px; letter-spacing:3px; opacity:.85; display:block; margin-top:-2px;}
+  .logo-claro{font-size:22px; font-weight:700; letter-spacing:.5px; display:flex; align-items:center; gap:6px;}
+  .logo-claro .ponto{color:#fff;}
+
+  .conteudo{padding:32px 40px 44px;}
+
+  .data-linha{ text-align:right; color:#6a6a6a; font-size:13px; margin-bottom:18px; }
+
+  h1.titulo{
+    font-size:22px;
+    color:var(--vinho);
+    margin:0 0 4px 0;
+    border-bottom:3px solid var(--vinho);
+    padding-bottom:14px;
+  }
+
+  table.dados-cliente{
+    width:100%;
+    border-collapse:collapse;
+    margin:26px 0 24px;
+    font-size:14px;
+  }
+  table.dados-cliente td{
+    border:1px solid var(--cinza-borda);
+    padding:10px 14px;
+  }
+  table.dados-cliente tr:nth-child(odd) td{background:var(--cinza-claro);}
+  table.dados-cliente td.rotulo{width:130px; font-weight:700;}
+  table.dados-cliente td.valor{font-weight:700;}
+
+  p.paragrafo{font-size:14.5px; line-height:1.6; margin:0 0 14px;}
+
+  h2.secao{
+    color:var(--vinho);
+    font-size:17px;
+    margin:34px 0 14px;
+    padding-bottom:8px;
+    border-bottom:2px solid var(--cinza-borda);
+  }
+
+  .comparativo{ display:flex; gap:18px; flex-wrap:wrap; }
+  .bloco-plano{
+    flex:1;
+    min-width:280px;
+    border:1px solid var(--cinza-borda);
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .bloco-plano .rotulo-plano{
+    background:var(--vinho);
+    color:#fff;
+    font-weight:700;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.5px;
+    padding:10px 14px;
+  }
+  .bloco-plano.proposta .rotulo-plano{background:var(--verde-economia);}
+
+  table.plano{ width:100%; border-collapse:collapse; font-size:12.5px; }
+  table.plano th{
+    background:var(--cinza-claro);
+    text-align:left;
+    padding:7px 8px;
+    border-bottom:1px solid var(--cinza-borda);
+    font-size:11px;
+    text-transform:uppercase;
+    color:#666;
+  }
+  table.plano td{ padding:7px 8px; border-bottom:1px solid #f0f0f0; }
+  table.plano tfoot td{
+    font-weight:800;
+    border-top:2px solid var(--cinza-borda);
+    background:var(--cinza-claro);
+  }
+  table.plano tbody tr:last-child td{ border-bottom:none; }
+  .sem-itens{ padding:14px; font-size:12.5px; color:var(--muted); font-style:italic; }
+
+  .descricao-plano{
+    font-size:12.5px;
+    line-height:1.5;
+    padding:12px 14px;
+    background:#fafafa;
+    border-top:1px dashed var(--cinza-borda);
+  }
+  [contenteditable]{cursor:text;}
+  [contenteditable]:hover{background:#fffbe6;}
+
+  .caixa-economia{
+    margin-top:18px;
+    background:#eefaf1;
+    border:1px solid #bfe6c9;
+    border-radius:6px;
+    padding:14px 18px;
+    font-size:14px;
+    color:var(--verde-economia);
+    font-weight:700;
+  }
+
+  .assinatura{margin-top:44px; font-size:13.5px;}
+  .assinatura .linha{margin-top:46px; border-top:1px solid #999; width:280px; padding-top:6px;}
+
+  .rodape{
+    background:var(--cinza-claro);
+    text-align:center;
+    font-size:11px;
+    color:#888;
+    padding:14px;
+    border-top:1px solid var(--cinza-borda);
+  }
+
+  @media print{
+    body{background:#fff;}
+    .form-wrap, .btn-print-topo{display:none !important;}
+    .folha{box-shadow:none; margin:0;}
+  }
+  @media (max-width:640px){
+    .cabecalho, .conteudo{padding:18px 20px;}
+    .comparativo{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ===================================================================
+       FORMULÁRIO
+       =================================================================== -->
+  <div class="form-wrap">
+    <h1>Gerador de Propostas — Conectividade e Voz</h1>
+    <p class="sub">Preencha os dados abaixo — a prévia da proposta atualiza sozinha logo abaixo. Quando estiver pronta, clique em "Imprimir / Salvar PDF".</p>
+
+    <div class="linha-campos">
+      <div class="campo">
+        <label>Nome da empresa</label>
+        <input type="text" id="pdNomeEmpresa" placeholder="Nome do cliente">
+      </div>
+      <div class="campo">
+        <label>CNPJ</label>
+        <input type="text" id="pdCnpj" placeholder="00.000.000/0000-00" inputmode="numeric" maxlength="18">
+      </div>
+    </div>
+    <div class="linha-campos">
+      <div class="campo">
+        <label>A/C — contato/responsável <span class="opt">(opcional)</span></label>
+        <input type="text" id="pdContato" placeholder="Nome do contato">
+      </div>
+    </div>
+    <div class="linha-campos tres">
+      <div class="campo">
+        <label>Cidade</label>
+        <input type="text" id="pdCidade" value="Balneário Camboriú">
+      </div>
+      <div class="campo">
+        <label>Data da proposta</label>
+        <input type="date" id="pdData">
+      </div>
+      <div class="campo">
+        <label>Nome do vendedor</label>
+        <input type="text" id="pdVendedor" placeholder="Seu nome">
+      </div>
+    </div>
+
+    <!-- INTERNET FIXA -->
+    <div class="secao-servico">
+      <div class="secao-servico-head">
+        <h2>Internet Fixa</h2>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="pdInternetSim" data-val="SIM">Incluir</div>
+          <div class="toggle-btn active" id="pdInternetNao" data-val="NAO">Não incluir</div>
+        </div>
+      </div>
+      <div class="secao-servico-body" id="pdInternetBody">
+        <div class="linha-campos">
+          <div class="campo">
+            <label>Plano atual — descrição</label>
+            <input type="text" id="pdInternetDescAtual" placeholder="Ex: 300 Mega">
+          </div>
+          <div class="campo">
+            <label>Plano atual — valor (R$)</label>
+            <input type="text" id="pdInternetValorAtual" placeholder="Ex: 129,90" inputmode="decimal">
+          </div>
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label>Proposta — descrição</label>
+            <input type="text" id="pdInternetDescProposta" placeholder="Ex: 600 Mega">
+          </div>
+          <div class="campo">
+            <label>Proposta — valor (R$)</label>
+            <input type="text" id="pdInternetValorProposta" placeholder="Ex: 119,90" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TV -->
+    <div class="secao-servico">
+      <div class="secao-servico-head">
+        <h2>TV</h2>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="pdTvSim" data-val="SIM">Incluir</div>
+          <div class="toggle-btn active" id="pdTvNao" data-val="NAO">Não incluir</div>
+        </div>
+      </div>
+      <div class="secao-servico-body" id="pdTvBody">
+        <div class="linha-campos">
+          <div class="campo">
+            <label>Plano atual — descrição</label>
+            <input type="text" id="pdTvDescAtual" placeholder="Ex: Combo TV Turbo">
+          </div>
+          <div class="campo">
+            <label>Plano atual — valor (R$)</label>
+            <input type="text" id="pdTvValorAtual" placeholder="Ex: 89,90" inputmode="decimal">
+          </div>
+        </div>
+        <div class="linha-campos">
+          <div class="campo">
+            <label>Proposta — descrição</label>
+            <input type="text" id="pdTvDescProposta" placeholder="Ex: Combo TV Turbo HD">
+          </div>
+          <div class="campo">
+            <label>Proposta — valor (R$)</label>
+            <input type="text" id="pdTvValorProposta" placeholder="Ex: 84,90" inputmode="decimal">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINHAS MÓVEIS -->
+    <div class="secao-servico">
+      <div class="secao-servico-head">
+        <h2>Linhas móveis</h2>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="pdMovelSim" data-val="SIM">Incluir</div>
+          <div class="toggle-btn active" id="pdMovelNao" data-val="NAO">Não incluir</div>
+        </div>
+      </div>
+      <div class="secao-servico-body" id="pdMovelBody">
+        <div id="linhasMoveisContainer"></div>
+        <button type="button" class="btn-add-linha" id="btnAddLinhaMovel">+ Adicionar linha</button>
+        <div class="contador-linhas" id="contadorLinhas"></div>
+      </div>
+    </div>
+
+    <div class="campo" style="margin-top:18px;">
+      <label>Condições comerciais <span class="opt">(opcional)</span></label>
+      <textarea id="pdCondicoes">Planos exclusivos para CNPJ, sujeitos à análise de crédito, com fidelidade contratual (até 24 meses) e multa proporcional em caso de cancelamento antecipado. Possibilidade de combos (internet, móvel, TV e fixo) com descontos e fatura unificada, conforme disponibilidade técnica no endereço. Faturamento inicia após ativação. Proposta válida por 20 dias.</textarea>
+    </div>
+  </div>
+
+  <div class="btn-print-topo"><button onclick="window.print()">Imprimir / Salvar PDF</button></div>
+
+  <!-- ===================================================================
+       PRÉVIA DA PROPOSTA
+       =================================================================== -->
+  <div class="folha">
+
+    <div class="cabecalho">
+      <div class="logo-vst">
+        <div>
+          <div class="marca">VST</div>
+          <span class="sub">GROUP</span>
+        </div>
+      </div>
+      <div class="logo-claro">Claro<span class="ponto">•</span>empresas</div>
+    </div>
+
+    <div class="conteudo">
+
+      <div class="data-linha" id="previewData">Balneário Camboriú, [dia] de [mês] de [ano]</div>
+
+      <h1 class="titulo">Proposta Comercial - Conectividade e Voz</h1>
+
+      <table class="dados-cliente">
+        <tr><td class="rotulo">Para:</td><td class="valor" id="previewEmpresa">[Nome do cliente]</td></tr>
+        <tr><td class="rotulo">CNPJ:</td><td class="valor" id="previewCnpj">[CNPJ]</td></tr>
+        <tr><td class="rotulo">A/C:</td><td class="valor" id="previewContato">[Contato / responsável]</td></tr>
+      </table>
+
+      <p class="paragrafo">Prezado(a) Sr(a),</p>
+      <p class="paragrafo" contenteditable="true">Temos o prazer de apresentar esta proposta de serviços de conectividade e tecnologia da informação, contemplando o descritivo técnico, valores e demais condições comerciais para o fornecimento das soluções da Claro Empresas.</p>
+      <p class="paragrafo" contenteditable="true">Esta proposta é baseada em soluções de altíssima qualidade, disponibilidade e desempenho, projetadas para contribuir com o aumento de produtividade e agilidade nos seus negócios, proporcionando uma sólida vantagem competitiva frente ao mercado.</p>
+
+      <h2 class="secao">Comparativo de Planos</h2>
+
+      <div class="comparativo">
+        <div class="bloco-plano atual">
+          <div class="rotulo-plano">Plano Atual</div>
+          <table class="plano">
+            <thead><tr><th>Linha / Serviço</th><th>Descrição</th><th>Valor</th></tr></thead>
+            <tbody id="previewTbodyAtual"></tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td id="previewTotalAtual">R$ 0,00</td></tr></tfoot>
+          </table>
+          <div class="descricao-plano" contenteditable="true" id="previewDescAtual">Descrição do plano atual.</div>
+        </div>
+
+        <div class="bloco-plano proposta">
+          <div class="rotulo-plano">Proposta / Renovação</div>
+          <table class="plano">
+            <thead><tr><th>Linha / Serviço</th><th>Descrição</th><th>Valor</th></tr></thead>
+            <tbody id="previewTbodyProposta"></tbody>
+            <tfoot><tr><td colspan="2">TOTAL</td><td id="previewTotalProposta">R$ 0,00</td></tr></tfoot>
+          </table>
+          <div class="descricao-plano" contenteditable="true" id="previewDescProposta">Descrição da proposta.</div>
+        </div>
+      </div>
+
+      <h2 class="secao">Diagnóstico da Proposta</h2>
+      <table class="dados-cliente" id="tabelaDiagnostico">
+        <tr><td class="rotulo">Investimento mensal atual</td><td class="valor" id="diagMensalAtual">R$ 0,00</td></tr>
+        <tr><td class="rotulo">Investimento mensal proposto</td><td class="valor" id="diagMensalProposta">R$ 0,00</td></tr>
+        <tr><td class="rotulo" id="diagLabelDiferencaMensal">Diferença mensal</td><td class="valor" id="diagDiferencaMensal">R$ 0,00</td></tr>
+        <tr><td class="rotulo" id="diagLabelDiferencaAnual">Diferença anual</td><td class="valor" id="diagDiferencaAnual">R$ 0,00</td></tr>
+        <tr id="diagLinhaGigas" style="display:none;">
+          <td class="rotulo">Ganho de dados móveis</td>
+          <td class="valor" id="diagGigas">—</td>
+        </tr>
+      </table>
+
+      <div class="caixa-economia" contenteditable="true" id="previewEconomia">
+        Preencha o formulário acima para ver o resultado da comparação aqui.
+      </div>
+
+      <h2 class="secao">Condições Comerciais</h2>
+      <p class="paragrafo" contenteditable="true" id="previewCondicoes">Planos exclusivos para CNPJ, sujeitos à análise de crédito, com fidelidade contratual (até 24 meses) e multa proporcional em caso de cancelamento antecipado. Possibilidade de combos (internet, móvel, TV e fixo) com descontos e fatura unificada, conforme disponibilidade técnica no endereço. Faturamento inicia após ativação. Proposta válida por 20 dias.</p>
+
+      <div class="assinatura">
+        <p contenteditable="true">Ficamos à disposição para esclarecer quaisquer dúvidas e seguimos confiantes de que esta proposta atende plenamente às necessidades da sua empresa.</p>
+        <div class="linha" id="previewAssinatura">[Nome do vendedor] — VST Group</div>
+      </div>
+
+    </div>
+
+    <div class="rodape">VST Group — Parceira Autorizada Claro Empresas · Proposta válida por 20 dias</div>
+
+  </div>
+
+<script>
+const MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+/* ---------- Data padrão = hoje ---------- */
+const hoje = new Date();
+document.getElementById('pdData').value = hoje.toISOString().slice(0,10);
+
+/* ---------- Toggles de serviço ---------- */
+let internetAtiva = false, tvAtiva = false, movelAtivo = false;
+
+function configurarToggleServico(btnSim, btnNao, bodyEl, onChange){
+  function set(ativo){
+    btnSim.classList.toggle('active', ativo);
+    btnNao.classList.toggle('active', !ativo);
+    bodyEl.classList.toggle('show', ativo);
+    onChange(ativo);
+    atualizarPreview();
+  }
+  btnSim.addEventListener('click', () => set(true));
+  btnNao.addEventListener('click', () => set(false));
+}
+configurarToggleServico(document.getElementById('pdInternetSim'), document.getElementById('pdInternetNao'), document.getElementById('pdInternetBody'), v => internetAtiva = v);
+configurarToggleServico(document.getElementById('pdTvSim'), document.getElementById('pdTvNao'), document.getElementById('pdTvBody'), v => tvAtiva = v);
+configurarToggleServico(document.getElementById('pdMovelSim'), document.getElementById('pdMovelNao'), document.getElementById('pdMovelBody'), v => movelAtivo = v);
+
+/* ---------- Linhas móveis dinâmicas (1 a 100) ---------- */
+const MAX_LINHAS_MOVEIS = 100;
+const linhasContainer = document.getElementById('linhasMoveisContainer');
+const btnAddLinha = document.getElementById('btnAddLinhaMovel');
+let contadorLinhaMovel = 0;
+
+function linhaMovelTemplate(idx){
+  return `
+    <div class="linha-movel-card" data-idx="${idx}">
+      <div class="linha-movel-head">
+        <div class="num">${idx}</div>
+        <div class="titulo">Linha ${idx}</div>
+        <button type="button" data-remove="${idx}">✕</button>
+      </div>
+      <div class="linha-movel-grid">
+        <div><label>Número (opcional)</label><input type="text" class="lm-numero" placeholder="47 99601-2209"></div>
+        <div><label>Gigas atual</label><input type="text" class="lm-gigas-atual" placeholder="10" inputmode="numeric"></div>
+        <div><label>Valor atual (R$)</label><input type="text" class="lm-valor-atual" placeholder="45,99" inputmode="decimal"></div>
+        <div><label>Gigas proposta</label><input type="text" class="lm-gigas-proposta" placeholder="30" inputmode="numeric"></div>
+        <div><label>Valor proposta (R$)</label><input type="text" class="lm-valor-proposta" placeholder="44,99" inputmode="decimal"></div>
+      </div>
+    </div>`;
+}
+
+function renumerarLinhasMoveis(){
+  Array.from(linhasContainer.children).forEach((card, i) => {
+    card.querySelector('.num').textContent = i+1;
+    card.querySelector('.titulo').textContent = 'Linha ' + (i+1);
+  });
+  document.getElementById('contadorLinhas').textContent = linhasContainer.children.length + ' de ' + MAX_LINHAS_MOVEIS + ' linhas';
+  btnAddLinha.style.display = (linhasContainer.children.length >= MAX_LINHAS_MOVEIS) ? 'none' : 'block';
+}
+
+function addLinhaMovel(){
+  if(linhasContainer.children.length >= MAX_LINHAS_MOVEIS) return;
+  contadorLinhaMovel++;
+  const div = document.createElement('div');
+  div.innerHTML = linhaMovelTemplate(contadorLinhaMovel);
+  const card = div.firstElementChild;
+  linhasContainer.appendChild(card);
+  card.querySelectorAll('input').forEach(el => el.addEventListener('input', atualizarPreview));
+  card.querySelector('[data-remove]').addEventListener('click', () => {
+    if(linhasContainer.children.length <= 1) return;
+    card.remove();
+    renumerarLinhasMoveis();
+    atualizarPreview();
+  });
+  renumerarLinhasMoveis();
+}
+btnAddLinha.addEventListener('click', addLinhaMovel);
+addLinhaMovel(); // primeira linha já visível
+
+/* ---------- Utilidades numéricas ---------- */
+function parseValorBR(str){
+  if(!str) return 0;
+  const limpo = String(str).replace(/[^\d,.-]/g,'').replace(/\.(?=\d{3}(,|$))/g,'').replace(',', '.');
+  const n = parseFloat(limpo);
+  return isNaN(n) ? 0 : n;
+}
+function formatarReais(n){ return 'R$ ' + n.toFixed(2).replace('.', ','); }
+
+/* ---------- Controle de edição manual dos textos automáticos ---------- */
+let descAtualEditadoManualmente = false;
+let descPropostaEditadoManualmente = false;
+let economiaEditadaManualmente = false;
+document.getElementById('previewDescAtual').addEventListener('input', () => descAtualEditadoManualmente = true);
+document.getElementById('previewDescProposta').addEventListener('input', () => descPropostaEditadoManualmente = true);
+document.getElementById('previewEconomia').addEventListener('input', () => economiaEditadaManualmente = true);
+
+/* ---------- Monta a lista de itens (móvel + internet + tv) para uma coluna ---------- */
+function montarItens(coluna){
+  const itens = [];
+  if(movelAtivo){
+    linhasContainer.querySelectorAll('.linha-movel-card').forEach((card, i) => {
+      const numero = card.querySelector('.lm-numero').value.trim();
+      const gigas = card.querySelector(coluna === 'atual' ? '.lm-gigas-atual' : '.lm-gigas-proposta').value.trim();
+      const valorTxt = card.querySelector(coluna === 'atual' ? '.lm-valor-atual' : '.lm-valor-proposta').value.trim();
+      itens.push({
+        servico: numero || ('Linha ' + (i+1)),
+        descricao: gigas ? (gigas + ' GB') : '',
+        valor: parseValorBR(valorTxt)
+      });
+    });
+  }
+  if(internetAtiva){
+    itens.push({
+      servico: 'Internet Fixa',
+      descricao: (coluna === 'atual' ? val('pdInternetDescAtual') : val('pdInternetDescProposta')),
+      valor: parseValorBR(coluna === 'atual' ? val('pdInternetValorAtual') : val('pdInternetValorProposta'))
+    });
+  }
+  if(tvAtiva){
+    itens.push({
+      servico: 'TV',
+      descricao: (coluna === 'atual' ? val('pdTvDescAtual') : val('pdTvDescProposta')),
+      valor: parseValorBR(coluna === 'atual' ? val('pdTvValorAtual') : val('pdTvValorProposta'))
+    });
+  }
+  return itens;
+}
+function val(id){ return document.getElementById(id).value.trim(); }
+
+function renderTabela(itens, tbodyEl){
+  if(itens.length === 0){
+    tbodyEl.innerHTML = '<tr><td colspan="3" class="sem-itens">Nenhum serviço incluído ainda.</td></tr>';
+    return;
+  }
+  tbodyEl.innerHTML = itens.map(it => `
+    <tr>
+      <td>${it.servico}</td>
+      <td>${it.descricao || '—'}</td>
+      <td>${formatarReais(it.valor)}</td>
+    </tr>`).join('');
+}
+
+/* ---------- Atualização geral da prévia ---------- */
+function atualizarPreview(){
+  // Dados do cliente
+  document.getElementById('previewEmpresa').textContent = val('pdNomeEmpresa') || '[Nome do cliente]';
+  document.getElementById('previewCnpj').textContent = val('pdCnpj') || '[CNPJ]';
+  document.getElementById('previewContato').textContent = val('pdContato') || '[Contato / responsável]';
+
+  const cidade = val('pdCidade') || 'Balneário Camboriú';
+  const dataVal = document.getElementById('pdData').value;
+  let dataTexto = '[dia] de [mês] de [ano]';
+  if(dataVal){
+    const partes = dataVal.split('-');
+    const d = new Date(Number(partes[0]), Number(partes[1])-1, Number(partes[2]));
+    dataTexto = d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+  }
+  document.getElementById('previewData').textContent = cidade + ', ' + dataTexto;
+
+  document.getElementById('previewAssinatura').textContent = (val('pdVendedor') || '[Nome do vendedor]') + ' — VST Group';
+
+  // Tabelas
+  const itensAtual = montarItens('atual');
+  const itensProposta = montarItens('proposta');
+  renderTabela(itensAtual, document.getElementById('previewTbodyAtual'));
+  renderTabela(itensProposta, document.getElementById('previewTbodyProposta'));
+
+  const totalAtual = itensAtual.reduce((s,i) => s + i.valor, 0);
+  const totalProposta = itensProposta.reduce((s,i) => s + i.valor, 0);
+  document.getElementById('previewTotalAtual').textContent = formatarReais(totalAtual);
+  document.getElementById('previewTotalProposta').textContent = formatarReais(totalProposta);
+
+  // Descrições automáticas (só sobrescreve se o usuário não editou manualmente)
+  if(!descAtualEditadoManualmente){
+    document.getElementById('previewDescAtual').textContent = itensAtual.length
+      ? ('Resumo do plano atual: ' + itensAtual.map(i => i.servico + (i.descricao ? ' (' + i.descricao + ')' : '')).join(', ') + '. Total mensal de ' + formatarReais(totalAtual) + '.')
+      : 'Nenhum serviço incluído ainda.';
+  }
+  if(!descPropostaEditadoManualmente){
+    document.getElementById('previewDescProposta').textContent = itensProposta.length
+      ? ('Resumo da proposta: ' + itensProposta.map(i => i.servico + (i.descricao ? ' (' + i.descricao + ')' : '')).join(', ') + '. Total mensal de ' + formatarReais(totalProposta) + '.')
+      : 'Nenhum serviço incluído ainda.';
+  }
+
+  // ---------- Diagnóstico completo (mensal, anual, dados) ----------
+  const diffMensal = totalAtual - totalProposta;
+  const temDesconto = diffMensal > 0.005;
+  const temItens = (itensAtual.length > 0 || itensProposta.length > 0);
+
+  document.getElementById('diagMensalAtual').textContent = formatarReais(totalAtual);
+  document.getElementById('diagMensalProposta').textContent = formatarReais(totalProposta);
+  document.getElementById('diagLabelDiferencaMensal').textContent = temDesconto ? 'Economia mensal' : (diffMensal < -0.005 ? 'Aumento mensal' : 'Diferença mensal');
+  document.getElementById('diagDiferencaMensal').textContent = formatarReais(Math.abs(diffMensal));
+  document.getElementById('diagLabelDiferencaAnual').textContent = temDesconto ? 'Economia estimada em 12 meses' : (diffMensal < -0.005 ? 'Aumento estimado em 12 meses' : 'Diferença estimada em 12 meses');
+  document.getElementById('diagDiferencaAnual').textContent = formatarReais(Math.abs(diffMensal) * 12);
+  document.getElementById('tabelaDiagnostico').style.display = temItens ? '' : 'none';
+
+  // Ganho de dados móveis (só exibe se houver linhas móveis incluídas)
+  const linhaGigas = document.getElementById('diagLinhaGigas');
+  if(movelAtivo && linhasContainer.children.length > 0){
+    let gigasAtualTotal = 0, gigasPropostaTotal = 0;
+    linhasContainer.querySelectorAll('.linha-movel-card').forEach(card => {
+      gigasAtualTotal += parseValorBR(card.querySelector('.lm-gigas-atual').value);
+      gigasPropostaTotal += parseValorBR(card.querySelector('.lm-gigas-proposta').value);
+    });
+    const ganhoGigas = gigasPropostaTotal - gigasAtualTotal;
+    let textoGigas = gigasAtualTotal + ' GB → ' + gigasPropostaTotal + ' GB';
+    if(ganhoGigas > 0) textoGigas += ' (+' + ganhoGigas + ' GB)';
+    else if(ganhoGigas < 0) textoGigas += ' (' + ganhoGigas + ' GB)';
+    document.getElementById('diagGigas').textContent = textoGigas;
+    linhaGigas.style.display = '';
+  } else {
+    linhaGigas.style.display = 'none';
+  }
+
+  // Caixa de resultado (destaque a economia anual quando houver desconto)
+  if(!economiaEditadaManualmente){
+    let texto;
+    if(!temItens){
+      texto = 'Preencha o formulário acima para ver o resultado da comparação aqui.';
+    } else if(Math.abs(diffMensal) < 0.005){
+      texto = 'Resultado: mesmo investimento mensal, com upgrade nos serviços.';
+    } else if(temDesconto){
+      texto = 'Resultado: economia mensal de ' + formatarReais(diffMensal) +
+        ' — o equivalente a ' + formatarReais(diffMensal * 12) + ' de economia por ano.';
+    } else {
+      texto = 'Resultado: investimento adicional de ' + formatarReais(Math.abs(diffMensal)) + ' mensal, com upgrade nos serviços.';
+    }
+    document.getElementById('previewEconomia').textContent = texto;
+  }
+}
+
+/* ---------- Condições comerciais (espelha textarea -> parágrafo editável) ---------- */
+const condicoesTextarea = document.getElementById('pdCondicoes');
+const condicoesPreview = document.getElementById('previewCondicoes');
+let condicoesPadrao = 'Planos exclusivos para CNPJ, sujeitos à análise de crédito, com fidelidade contratual (até 24 meses) e multa proporcional em caso de cancelamento antecipado. Possibilidade de combos (internet, móvel, TV e fixo) com descontos e fatura unificada, conforme disponibilidade técnica no endereço. Faturamento inicia após ativação. Proposta válida por 20 dias.';
+condicoesTextarea.addEventListener('input', () => {
+  condicoesPreview.textContent = condicoesTextarea.value.trim() || condicoesPadrao;
+});
+
+/* ---------- Liga todos os campos do formulário à atualização da prévia ---------- */
+document.querySelectorAll('.form-wrap input').forEach(el => el.addEventListener('input', atualizarPreview));
+
+atualizarPreview();
+</script>
+
+</body>
+</html>
