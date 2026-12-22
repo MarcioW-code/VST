@@ -461,28 +461,28 @@
   /* ===== tema escuro ===== */
   html[data-tema="dark"]{
     color-scheme:dark;
-    --bg:#0d0304; --surface:#210c0f; --ink:#FFF5F4; --muted:rgba(255,245,244,.62); --border:rgba(255,255,255,.16);
+    --bg:#0F1115; --surface:#181B21; --ink:#F2F4F7; --muted:#A9B0BC; --border:#313742;
     --brand:#FF4D63; --brand-dark:#FFE3E6; --brand-light:rgba(255,77,99,.15);
     --accent:#FF2340; --accent-dark:#FF6178; --success:#3DDC97; --success-light:rgba(61,220,151,.14); --danger:#FF6178;
     --shadow:0 8px 24px -12px rgba(0,0,0,.6);
   }
-  html[data-tema="dark"] body{ background:radial-gradient(1200px 500px at 10% -10%, rgba(226,19,47,.22), transparent 60%), var(--bg); }
-  html[data-tema="dark"] .topbar,html[data-tema="dark"] .barra-envio{ background:#1a0709; }
-  html[data-tema="dark"] input[type=text],html[data-tema="dark"] input[type=tel],html[data-tema="dark"] input[type=email],html[data-tema="dark"] input[type=date],html[data-tema="dark"] select,html[data-tema="dark"] textarea{ background-color:#2e1115; color:var(--ink); }
-  html[data-tema="dark"] select{ background-color:#2e1115; }
-  html[data-tema="dark"] ::placeholder{ color:rgba(255,245,244,.4); }
-  html[data-tema="dark"] .linha-card,html[data-tema="dark"] .linha-card:nth-child(even),html[data-tema="dark"] .doc-slot,html[data-tema="dark"] .product-block{ background:#2a0f12; }
-  html[data-tema="dark"] .dropzone,html[data-tema="dark"] .file-item,html[data-tema="dark"] .toggle-btn,html[data-tema="dark"] .add-linha-btn,html[data-tema="dark"] .step-chip,html[data-tema="dark"] .tema-btn,html[data-tema="dark"] .success-screen button,html[data-tema="dark"] .rascunho-banner button{ background:#2e1115; color:var(--ink); }
+  html[data-tema="dark"] body{ background:var(--bg); }
+  html[data-tema="dark"] .topbar,html[data-tema="dark"] .barra-envio{ background:#14171C; }
+  html[data-tema="dark"] input[type=text],html[data-tema="dark"] input[type=tel],html[data-tema="dark"] input[type=email],html[data-tema="dark"] input[type=date],html[data-tema="dark"] select,html[data-tema="dark"] textarea{ background-color:#242932; color:var(--ink); }
+  html[data-tema="dark"] select{ background-color:#242932; }
+  html[data-tema="dark"] ::placeholder{ color:rgba(169,176,188,.6); }
+  html[data-tema="dark"] .linha-card,html[data-tema="dark"] .linha-card:nth-child(even),html[data-tema="dark"] .doc-slot,html[data-tema="dark"] .product-block{ background:#1E2228; }
+  html[data-tema="dark"] .dropzone,html[data-tema="dark"] .file-item,html[data-tema="dark"] .toggle-btn,html[data-tema="dark"] .add-linha-btn,html[data-tema="dark"] .step-chip,html[data-tema="dark"] .tema-btn,html[data-tema="dark"] .success-screen button,html[data-tema="dark"] .rascunho-banner button{ background:#242932; color:var(--ink); }
   html[data-tema="dark"] .toggle-btn.active,html[data-tema="dark"] .add-linha-igual{ background:var(--brand-light); color:var(--brand-dark); }
-  html[data-tema="dark"] .tab-switch{ background:#2a0f12; } html[data-tema="dark"] .tab-btn{ color:var(--muted); } html[data-tema="dark"] .tab-btn.active{ color:#fff; }
-  html[data-tema="dark"] .modal-card,html[data-tema="dark"] .sending-box{ background:#210c0f; color:var(--ink); }
-  html[data-tema="dark"] .modal-conteudo .resumo-linha{ background:#2a0f12; }
-  html[data-tema="dark"] .modal-btn-voltar{ background:#2e1115; color:var(--ink); }
+  html[data-tema="dark"] .tab-switch{ background:#1E2228; } html[data-tema="dark"] .tab-btn{ color:var(--muted); } html[data-tema="dark"] .tab-btn.active{ color:#fff; }
+  html[data-tema="dark"] .modal-card,html[data-tema="dark"] .sending-box{ background:#181B21; color:var(--ink); }
+  html[data-tema="dark"] .modal-conteudo .resumo-linha{ background:#1E2228; }
+  html[data-tema="dark"] .modal-btn-voltar{ background:#242932; color:var(--ink); }
   html[data-tema="dark"] .form-error-banner,html[data-tema="dark"] .confirm-row.error{ background:rgba(255,97,120,.12); border-color:rgba(255,97,120,.4); }
   html[data-tema="dark"] .rascunho-banner{ background:rgba(255,182,39,.1); border-color:rgba(255,182,39,.4); color:#FFE2A8; }
   html[data-tema="dark"] .brand-logo{ background:#fff; padding:3px; }
-  html[data-tema="dark"] .success-screen .btn-copiar{ background:#2e1115; color:var(--brand-dark); }
-  html[data-tema="dark"] .success-screen .resumo-envio{ background:#2a0f12; }
+  html[data-tema="dark"] .success-screen .btn-copiar{ background:#242932; color:var(--brand-dark); }
+  html[data-tema="dark"] .success-screen .resumo-envio{ background:#1E2228; }
   html[data-tema="dark"] .barra-btn.pendente,html[data-tema="dark"] .painel-lateral .barra-btn.pendente{ background:#8A1020; color:#fff; }
   html[data-tema="dark"] .fi-thumb{ background:var(--brand-light); }
   html[data-tema="dark"] .total-display,html[data-tema="dark"] .add-n-row{ background:var(--brand-light); color:var(--brand-dark); }
@@ -617,9 +617,9 @@
     .tema-btn{ font-size:0; padding:7px 10px; } .tema-btn::first-letter{ font-size:15px; }
     .consultor-chip{ max-width:150px; }
   }
-  html[data-tema="dark"] .inicio-tipo,html[data-tema="dark"] .consultor-chip{ background:#2e1115; color:var(--ink); }
+  html[data-tema="dark"] .inicio-tipo,html[data-tema="dark"] .consultor-chip{ background:#242932; color:var(--ink); }
   html[data-tema="dark"] .inicio-tipo.sel{ background:var(--brand-light); color:var(--brand-dark); }
-  html[data-tema="dark"] .inicio-card select{ background-color:#2e1115; color:var(--ink); }
+  html[data-tema="dark"] .inicio-card select{ background-color:#242932; color:var(--ink); }
 </style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
@@ -706,14 +706,14 @@ input.v-bad{ border-color:var(--danger,#d93025) !important; }
 .success-screen .btn-proximo{ width:100%; max-width:360px; min-height:54px; font-size:16px; }
 .success-screen .acoes-sucesso{ display:flex; flex-direction:column; align-items:center; gap:10px; }
 /* tema escuro */
-html[data-tema="dark"] .seg button{ background:#2a0f12; color:#f1e3e4; border-color:#4a2327; }
+html[data-tema="dark"] .seg button{ background:#1E2228; color:#E6E9EE; border-color:#363C47; }
 html[data-tema="dark"] .seg button.on{ background:var(--grad); color:#fff; }
-html[data-tema="dark"] .toggle-btn{ background:#2a0f12; color:#f1e3e4; border-color:#4a2327; }
+html[data-tema="dark"] .toggle-btn{ background:#1E2228; color:#E6E9EE; border-color:#363C47; }
 html[data-tema="dark"] .toggle-btn.active{ background:var(--grad); color:#fff; border-color:transparent; }
-html[data-tema="dark"] .chips-rapidos button, html[data-tema="dark"] .btn-copia-resp, html[data-tema="dark"] .btn-editar-bloco{ background:#2a0f12; color:#f1e3e4; border-color:#4a2327; }
-html[data-tema="dark"] .doc-tags span{ border-color:#4a2327; }
-html[data-tema="dark"] .colar-tels, html[data-tema="dark"] .colar-tels summary{ color:#f1e3e4; border-color:#4a2327; }
-html[data-tema="dark"] .colar-tels textarea{ background:#1b0a0c; color:#f1e3e4; border:1px solid #4a2327; }
+html[data-tema="dark"] .chips-rapidos button, html[data-tema="dark"] .btn-copia-resp, html[data-tema="dark"] .btn-editar-bloco{ background:#1E2228; color:#E6E9EE; border-color:#363C47; }
+html[data-tema="dark"] .doc-tags span{ border-color:#363C47; }
+html[data-tema="dark"] .colar-tels, html[data-tema="dark"] .colar-tels summary{ color:#E6E9EE; border-color:#363C47; }
+html[data-tema="dark"] .colar-tels textarea{ background:#14171C; color:#E6E9EE; border:1px solid #363C47; }
 html[data-tema="dark"] .wz .step-chip.pend{ color:#ffd27a; }
 html[data-tema="dark"] .wz .step-chip.ok{ color:#6fe0a3; }
 html[data-tema="dark"] .wz-total b{ color:#ffb3bb; }
@@ -750,7 +750,7 @@ input:focus,select:focus,textarea:focus{ outline:none; border-color:var(--brand)
 /* botões de opção */
 .seg button,.toggle-btn,.chips-rapidos button{ border-radius:14px; border:1.5px solid var(--border); background:#F4F5F7; color:var(--ink); font-weight:600; }
 .seg button.on,.toggle-btn.active{ background:var(--brand) !important; color:#fff !important; border-color:transparent !important; box-shadow:0 8px 16px -10px rgba(200,16,46,.8); }
-html[data-tema="dark"] .seg button,html[data-tema="dark"] .toggle-btn,html[data-tema="dark"] .chips-rapidos button{ background:#2a0f12; border-color:#4a2327; color:#f1e3e4; }
+html[data-tema="dark"] .seg button,html[data-tema="dark"] .toggle-btn,html[data-tema="dark"] .chips-rapidos button{ background:#1E2228; border-color:#363C47; color:#E6E9EE; }
 .chips-rapidos button.on{ background:var(--brand-light); border-color:var(--brand); color:var(--brand-dark); }
 /* cartões de linha */
 .linha-card{ border:0 !important; border-radius:16px; background:var(--surface) !important; box-shadow:0 1px 2px rgba(18,21,28,.06), 0 8px 20px -16px rgba(18,21,28,.3); }
@@ -761,7 +761,7 @@ html[data-tema="dark"] .seg button,html[data-tema="dark"] .toggle-btn,html[data-
 .add-linha-btn{ border:1.5px dashed #B8BEC9; border-radius:14px; background:transparent; color:var(--ink); font-weight:600; }
 /* navegação inferior */
 .wz-nav{ background:rgba(255,255,255,.96); border-top:1px solid var(--border); box-shadow:0 -10px 30px -22px rgba(18,21,28,.35); backdrop-filter:blur(8px); }
-html[data-tema="dark"] .wz-nav{ background:rgba(33,12,15,.96); }
+html[data-tema="dark"] .wz-nav{ background:rgba(24,27,33,.96); }
 .wz-btn{ border-radius:16px; min-height:52px; }
 .wz-prox{ background:var(--brand) !important; box-shadow:0 10px 20px -10px rgba(200,16,46,.7); }
 .wz-voltar{ background:var(--surface); border:1.5px solid var(--border); color:var(--ink); }
@@ -801,8 +801,8 @@ html[data-tema="dark"] .wz-total b{ color:#ffb3bb; }
 .plano-chip span{ font:600 12px 'IBM Plex Mono',monospace; color:var(--muted); }
 .plano-chip.on{ background:var(--brand) ; border-color:transparent; color:#fff; box-shadow:0 8px 16px -10px rgba(200,16,46,.8); }
 .plano-chip.on span{ color:rgba(255,255,255,.88); }
-html[data-tema="dark"] .mini-q{ background:#2a0f12; }
-html[data-tema="dark"] .plano-chip{ background:#2a0f12; border-color:#4a2327; }
+html[data-tema="dark"] .mini-q{ background:#1E2228; }
+html[data-tema="dark"] .plano-chip{ background:#1E2228; border-color:#363C47; }
 html[data-tema="dark"] .plano-chip.on{ background:var(--brand); }
 </style>
 
@@ -825,7 +825,7 @@ html[data-tema="dark"] .uf-aviso{ color:#FBBF24; }
 .receita-mes .rm-txt{ margin-top:6px; font-size:14.5px; color:var(--ink); }
 .receita-mes .rm-txt b{ font:700 17px 'IBM Plex Mono',monospace; }
 .receita-mes .rm-sub{ margin-top:4px; font-size:11.5px; color:var(--muted); }
-html[data-tema="dark"] .receita-mes{ background:#2a0f12; border-color:#4a2327; }
+html[data-tema="dark"] .receita-mes{ background:#1E2228; border-color:#363C47; }
 @keyframes rmIn{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none;} }
 </style>
 
@@ -875,11 +875,45 @@ html[data-tema="dark"] .receita-mes{ background:#2a0f12; border-color:#4a2327; }
 .f-op .chips-rapidos.erro{ outline:2px solid var(--danger,#d93025); outline-offset:3px; border-radius:14px; }
 @media (min-width:1000px){ .wz .linha-grid .f-op .chips-rapidos{ flex-wrap:wrap; } }
 </style>
+<style id="dark-v2">
+/* Modo escuro v2: cinza neutro em 3 níveis; vermelho só como acento */
+html[data-tema="dark"]{ --muted:#A9B0BC; --border:#313742; }
+html[data-tema="dark"] .linha-card,html[data-tema="dark"] .doc-slot,html[data-tema="dark"] .product-block,html[data-tema="dark"] .section,html[data-tema="dark"] .card{ border-color:#313742; }
+html[data-tema="dark"] .dropzone{ background:#1B1F26; border:2px dashed #5A6270; }
+html[data-tema="dark"] .dropzone:hover{ border-color:#FF4D63; }
+html[data-tema="dark"] input:focus,html[data-tema="dark"] select:focus,html[data-tema="dark"] textarea:focus{ border-color:#FF4D63 !important; box-shadow:0 0 0 3px rgba(255,77,99,.22) !important; outline:none; }
+html[data-tema="dark"] .brand-logo{ background:#fff; padding:3px; border-radius:10px; }
+html[data-tema="dark"] .field.error input,html[data-tema="dark"] .field.error select{ background-color:rgba(248,113,113,.10) !important; border-color:#F87171 !important; }
+html[data-tema="dark"] .doc-tags span,html[data-tema="dark"] .opcional{ color:#A9B0BC; }
+html[data-tema="dark"] .wz-nav,html[data-tema="dark"] .topbar{ border-color:#2A2F38; }
+</style>
+<style id="mobile-v2">
+/* Celular v2: alvos de toque, sem puxar-para-atualizar, barra some com o teclado */
+html,body{ overscroll-behavior-y:contain; }
+@media (pointer:coarse){
+  button, .seg button, .chips-rapidos button, .plano-chip, .toggle-btn{ min-height:44px !important; }
+  .linha-remove{ min-width:44px; min-height:44px; }
+  .btn-colar-cnpj{ min-height:44px; }
+}
+html.kb-aberto .wz-nav, html.kb-aberto .barra-envio{ display:none !important; }
+html.kb-aberto body{ padding-bottom:0 !important; }
+.btn-colar-cnpj{ margin-top:8px; border:1.5px dashed var(--brand); background:var(--brand-light); color:var(--brand-dark); border-radius:12px; padding:10px 14px; font:600 14px 'Inter',sans-serif; cursor:pointer; width:100%; }
+.btn-colar-cnpj.ok{ border-color:var(--success); color:var(--success); }
+.btn-whats{ background:#1FA855 !important; color:#fff !important; border:none !important; border-radius:12px; padding:13px; font:700 15px 'Inter',sans-serif; cursor:pointer; width:100%; max-width:360px; min-height:48px; }
+.btn-mesmo-cliente{ background:transparent; border:1.5px solid var(--brand); color:var(--brand-dark); border-radius:12px; padding:13px; font:700 15px 'Inter',sans-serif; cursor:pointer; width:100%; max-width:360px; min-height:48px; }
+/* Seleção bem visível no escuro: mesmo vermelho sólido em todos os botões marcados */
+html[data-tema="dark"] .seg button.on, html[data-tema="dark"] .seg button.sel, html[data-tema="dark"] .seg button.active,
+html[data-tema="dark"] .chips-rapidos button.on, html[data-tema="dark"] .toggle-btn.active, html[data-tema="dark"] .toggle-btn.on,
+html[data-tema="dark"] .plano-chip.on, html[data-tema="dark"] .inicio-tipo.sel, html[data-tema="dark"] .consultor-chip.sel,
+html[data-tema="dark"] .consultor-chip.on, html[data-tema="dark"] .add-linha-igual.on{
+  background:#E5213F !important; border-color:#FF8A9B !important; color:#fff !important; font-weight:700; box-shadow:0 0 0 2px rgba(255,138,155,.28) !important; }
+html[data-tema="dark"] .seg button:not(.on):not(.sel):not(.active), html[data-tema="dark"] .chips-rapidos button:not(.on){ border-color:#3F4651; }
+</style>
 </head>
 <body>
 
 
-<div class="versao-tag">v 21/12 · BL Móvel</div>
+<div class="versao-tag">v 22/12 · celular v2</div>
 <div class="inicio-overlay" id="dupOverlay" role="alertdialog" aria-modal="true" aria-labelledby="dupTitulo">
   <div class="inicio-card dup-card">
     <h2 id="dupTitulo">⚠ Já existe pedido para este CNPJ</h2>
@@ -5390,5 +5424,97 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.
 
 </script>
 
+<script id="mobile-v2-js">
+(function(){
+  const vib = ms => { try{ navigator.vibrate && navigator.vibrate(ms); }catch(e){} };
+  const raiz = document.documentElement;
+
+  /* 1) Teclado aberto: esconde a barra de baixo e mantém o campo visível */
+  const ehCampo = el => el && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) && !/^(checkbox|radio|file|button|submit)$/.test(el.type || '');
+  document.addEventListener('focusin', e => {
+    if(!ehCampo(e.target) || e.target.tagName === 'SELECT') return;
+    if(window.matchMedia('(pointer:coarse)').matches){
+      raiz.classList.add('kb-aberto');
+      setTimeout(() => { try{ e.target.scrollIntoView({block:'center', behavior:'smooth'}); }catch(_){} }, 280);
+    }
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => { if(!ehCampo(document.activeElement)) raiz.classList.remove('kb-aberto'); }, 120);
+  });
+
+  /* 4) Compartilhar resumo no WhatsApp + 9) Novo pedido do mesmo cliente */
+  const PARES = [['successScreen','newFormBtn','resumoEnvioMovel','panelMovel'], ['successScreenFixa','newFormBtnFixa','resumoEnvioFixa','panelFixa']];
+  PARES.forEach(([tela, novoId, boxId, painelId]) => {
+    const t = document.getElementById(tela), novo = document.getElementById(novoId);
+    if(!t || !novo) return;
+    const acoes = t.querySelector('.acoes-sucesso'); if(!acoes) return;
+    const w = document.createElement('button'); w.type = 'button'; w.className = 'btn-whats'; w.textContent = 'Enviar resumo no WhatsApp';
+    w.addEventListener('click', () => {
+      const box = document.getElementById(boxId); if(!box) return;
+      const texto = 'Pedido enviado — VST Group\n' + Array.from(box.children).map(x => x.innerText).join('\n');
+      window.open('https://wa.me/?text=' + encodeURIComponent(texto), '_blank');
+    });
+    const m = document.createElement('button'); m.type = 'button'; m.className = 'btn-mesmo-cliente'; m.textContent = 'Novo pedido do mesmo cliente';
+    m.addEventListener('click', () => {
+      const painel = document.getElementById(painelId); const salvos = [];
+      if(painel) painel.querySelectorAll('.section[data-section="empresa"] input[id], .section[data-section="empresa"] select[id], .section[data-section="endereco"] input[id], .section[data-section="endereco"] select[id]').forEach(el => {
+        if(el.type === 'file' || el.type === 'hidden' || el.type === 'checkbox' || el.type === 'radio') return;
+        if(el.value) salvos.push([el.id, el.value]);
+      });
+      novo.click();
+      setTimeout(() => {
+        salvos.forEach(([id, v]) => { const el = document.getElementById(id); if(!el) return; el.value = v; el.dispatchEvent(new Event('input', {bubbles:true})); el.dispatchEvent(new Event('change', {bubbles:true})); });
+        vib(20);
+      }, 250);
+    });
+    acoes.insertBefore(w, acoes.querySelector('.btn-copiar'));
+    acoes.appendChild(m);
+  });
+
+  /* 5) Vibração: sucesso e erro */
+  [['successScreen','style'],['successScreenFixa','style'],['formErrorBanner','style'],['formErrorBannerFixa','style']].forEach(([id]) => {
+    const el = document.getElementById(id); if(!el) return; let antes = false;
+    new MutationObserver(() => { const aberto = getComputedStyle(el).display !== 'none'; if(aberto && !antes) vib(id.indexOf('success') === 0 ? [30,60,30] : 80); antes = aberto; }).observe(el, {attributes:true, attributeFilter:['style','class']});
+  });
+  document.addEventListener('click', e => { if(e.target.closest('#wzProx')) vib(10); });
+
+  /* 6) Colar CNPJ com um toque */
+  ['cnpj','fxCnpj'].forEach(id => {
+    const inp = document.getElementById(id); if(!inp) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn-colar-cnpj'; b.textContent = 'Colar CNPJ';
+    b.addEventListener('click', async () => {
+      const volta = () => setTimeout(() => { b.textContent = 'Colar CNPJ'; b.classList.remove('ok'); }, 2200);
+      try{
+        const txt = await navigator.clipboard.readText();
+        const d = (txt || '').replace(/\D/g, '');
+        if(d.length < 14){ b.textContent = 'Copie um CNPJ primeiro'; volta(); return; }
+        inp.value = d.slice(0, 14); inp.dispatchEvent(new Event('input', {bubbles:true})); inp.dispatchEvent(new Event('change', {bubbles:true}));
+        b.textContent = '✓ CNPJ colado'; b.classList.add('ok'); vib(15); volta();
+      }catch(err){ b.textContent = 'Toque no campo e cole manualmente'; volta(); }
+    });
+    inp.insertAdjacentElement('afterend', b);
+  });
+
+  /* 7) Avanço automático nas linhas: depois de escolher tipo/operadora/chip, vai ao próximo campo vazio */
+  document.addEventListener('click', e => {
+    const bt = e.target.closest('.linha-card .seg button, .linha-card .chips-rapidos button'); if(!bt || bt.hasAttribute('data-outra')) return;
+    const card = bt.closest('.linha-card');
+    setTimeout(() => {
+      const campos = Array.from(card.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=file]),select')).filter(el => el.offsetParent && !el.value && !el.classList.contains('l-sva-busca'));
+      const prox = campos[0]; if(prox){ try{ prox.scrollIntoView({block:'center', behavior:'smooth'}); if(!window.matchMedia('(pointer:coarse)').matches) prox.focus(); }catch(_){} }
+    }, 260);
+  });
+
+  /* 8) Tema automático: segue o celular enquanto o consultor não escolher à mão */
+  try{
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    mq.addEventListener('change', ev => {
+      if(localStorage.getItem('vst_tema_checklist')) return;
+      raiz.setAttribute('data-tema', ev.matches ? 'dark' : 'light');
+      const b = document.getElementById('temaBtn'); if(b) b.textContent = ev.matches ? '☀️ Claro' : '🌙 Escuro';
+    });
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
