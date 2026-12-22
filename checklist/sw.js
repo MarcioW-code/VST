@@ -1,7 +1,7 @@
 /* Checklist VST — app na tela inicial.
    Rede primeiro (sempre pega a versão nova do checklist); sem internet, abre a última versão guardada.
    Apps Script, BrasilAPI e ViaCEP (outros domínios) nunca passam por aqui. */
-const CACHE = 'vst-checklist-v2';
+const CACHE = 'vst-checklist-v3';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
