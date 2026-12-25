@@ -1,0 +1,18 @@
+/* VST · tema comum (marca vermelha, tipografia e botões iguais no hub, checklist, painel, TV e propostas).
+   Cada tela mantém o próprio layout; aqui ficam só as cores da marca e os detalhes que precisam ser idênticos. */
+:root{
+  --vst-red:#C8102E; --vst-red-dark:#8f0a21; --vst-red-soft:#fdecef;
+  --vst-grad:linear-gradient(135deg,#C8102E,#8f0a21);
+  --vst-font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --vst-radius:12px;
+}
+html{ -webkit-text-size-adjust:100%; -webkit-tap-highlight-color:rgba(200,16,46,.15); }
+body{ font-family:var(--vst-font); }
+:focus-visible{ outline:2px solid var(--vst-red); outline-offset:2px; }
+::selection{ background:rgba(200,16,46,.22); }
+/* botão principal igual em todas as telas */
+.vst-btn{ border:0; border-radius:var(--vst-radius); padding:12px 18px; background:var(--vst-grad); color:#fff; font:700 14px var(--vst-font); cursor:pointer; min-height:44px; }
+.vst-btn:disabled{ opacity:.45; cursor:not-allowed; }
+/* a barra superior (checklist e propostas) usa estes mesmos valores */
+#vstBar{ font-family:var(--vst-font); background:var(--vst-grad); }
+@media print{ #vstBar{ display:none !important; } }

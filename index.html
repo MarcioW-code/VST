@@ -12,6 +12,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="icon" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/vst-theme.css">
 <style>
 :root{--brand:#C8102E;--brand-d:#8f0a21;--ink:#16161d;--soft:#667085;--bg:#F5F6F8;--card:#fff;--line:#E4E7EC}
 *{box-sizing:border-box;margin:0}
@@ -42,13 +43,35 @@ a.card:hover .seta{background:var(--brand);color:#fff}
 #dica-ios{display:none;margin:0 auto;max-width:900px;padding:0 16px 8px;font-size:13px;color:var(--soft);text-align:center}
 footer{text-align:center;color:#98a2b3;font-size:12px;padding:8px 16px 28px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+#login{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,var(--brand),var(--brand-d));display:none;align-items:center;justify-content:center;padding:20px}
+#login.show{display:flex}
+#login form{background:#fff;width:100%;max-width:360px;border-radius:24px;padding:26px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);text-align:center}
+#login img{width:64px;height:64px;border-radius:16px}
+#login h2{font-size:20px;margin:12px 0 2px} #login p{font-size:13px;color:var(--soft);margin-bottom:16px}
+#login label{display:block;text-align:left;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:12px 2px 5px}
+#login input{width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;padding:0 14px;font:16px system-ui}
+#login input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(200,16,46,.2)}
+#login button{margin-top:18px;width:100%;height:50px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-d));color:#fff;font:700 16px system-ui;cursor:pointer}
+#loginErro{color:#b42318;font-size:13px;margin-top:10px;min-height:18px}
+#ola{margin-top:10px;font-size:13px;opacity:.95}
+#ola button{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:99px;padding:5px 12px;margin-left:8px;font:600 12px system-ui;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="loginT">
+  <form id="loginForm" autocomplete="on">
+    <img src="assets/icon-192.png" alt="VST Group">
+    <h2 id="loginT">Entrar</h2><p>Digite seu PIN. Vale para todas as telas</p>
+    <label for="lgP">PIN (4 números)</label><input id="lgP" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" required style="text-align:center;letter-spacing:.6em;font-size:26px">
+    <div id="loginErro" role="alert"></div>
+    <button type="submit">Entrar</button>
+  </form>
+</div>
 <header>
   <img src="assets/icon-192.png" alt="VST Group">
   <h1>VST Group</h1>
   <p>Claro Empresas · Escolha onde você quer ir</p>
+  <div id="ola" hidden></div>
 </header>
 <main>
 <section>
@@ -95,6 +118,33 @@ footer{text-align:center;color:#98a2b3;font-size:12px;padding:8px 16px 28px}
 <div id="instalar"><button type="button" id="btnInstalar">Instalar o app no celular</button></div>
 <div id="dica-ios">No iPhone: toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.</div>
 <footer>Desenvolvido por Márcio Wachholz · VST BC</footer>
+<script src="assets/auth.js"></script>
+<script>
+(function(){
+  const L=document.getElementById('login'), ola=document.getElementById('ola');
+  function estado(){
+    const u=VSTAuth.atual();
+    L.classList.toggle('show',!u);
+    if(u){ ola.hidden=false; ola.innerHTML='Olá, <b></b> <button type="button" id="sair">Sair</button>'; ola.querySelector('b').textContent=u.nome||'Gerência'; document.getElementById('sair').onclick=()=>{VSTAuth.sair();estado();}; }
+    else { ola.hidden=true; setTimeout(()=>document.getElementById('lgP').focus(),50); }
+  }
+  let enviando=false;
+  function tentar(){
+    if(enviando) return;
+    const campo=document.getElementById('lgP'), e=document.getElementById('loginErro'), pin=campo.value;
+    enviando=true; e.textContent='Entrando…';
+    VSTAuth.entrarPin(pin).then(r=>{
+      enviando=false; campo.value='';
+      if(r.ok){ e.textContent=''; estado(); }
+      else if(r.bloqueado) e.textContent='Muitas tentativas. Aguarde '+r.segundos+' s.';
+      else e.textContent=r.erro||'PIN incorreto.';
+    });
+  }
+  document.getElementById('loginForm').addEventListener('submit',e=>{ e.preventDefault(); tentar(); });
+  document.getElementById('lgP').addEventListener('input',function(){ this.value=this.value.replace(/\D/g,''); if(this.value.length===4) tentar(); });
+  estado();
+})();
+</script>
 <script>
 if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{})); }
 (function(){

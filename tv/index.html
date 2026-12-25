@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/vst-theme.css">
 <style>
 :root{
   --bg-void:#0a0607;
@@ -324,6 +325,62 @@ body{
 }
 .tela-erro p{ font-family:var(--f-body); color:var(--ink-mid); font-size:1.8vh; text-align:center; max-width:60vw; }
 </style>
+<style id="mobile-tv">
+/* ===== CELULAR EM PÉ: mesma tela da TV, reorganizada em coluna (sem rolagem lateral) ===== */
+@media (max-width:700px) and (orientation:portrait){
+  html,body{ height:auto; min-height:100%; }
+  body{ overflow-x:hidden; overflow-y:auto; }
+  .app{ height:auto; min-height:100dvh; padding:12px 12px 18px; gap:10px; }
+  .trofeu{ width:40px; height:40px; border-radius:10px; font-size:22px; }
+  .titulo-area{ gap:10px; } .titulo-divisor{ height:32px; }
+  .titulo-texto h1{ font-size:20px; } .titulo-texto p{ font-size:9px; margin-top:3px; letter-spacing:.12em; }
+  .relogio .hora{ font-size:26px; } .relogio .data{ font-size:10.5px; margin-top:3px; }
+  .corpo{ display:flex; flex-direction:column; gap:10px; }
+  .coluna-principal{ gap:10px; }
+  .faixa-info{ grid-template-columns:1fr 1fr; gap:8px; }
+  .info-chip{ padding:8px 10px; gap:8px; border-radius:10px; }
+  .info-chip .info-icone{ font-size:22px; }
+  .info-rotulo{ font-size:9px; } .info-valor{ font-size:19px; } .info-sub{ font-size:10px; margin-top:1px; }
+  .podio-titulo{ font-size:13px; gap:10px; letter-spacing:.2em; } .ponto{ width:8px; height:8px; }
+  .podio-area{ flex:none; min-height:0; gap:6px; align-items:flex-end; }
+  .podio-area.tres{ gap:6px; }
+  .podio-area .podio-vaga, .podio-area.tres .podio-vaga{ width:calc((100% - 12px) / 3); }
+  .podio-coroa .ic, .podio-vaga[data-rank="2"] .podio-coroa .ic, .podio-vaga[data-rank="3"] .podio-coroa .ic{ font-size:22px; }
+  .podio-avatar-wrap{ width:56px; height:56px; margin-bottom:-28px; }
+  .podio-avatar-wrap img, .podio-avatar-placeholder{ border-width:3px; box-shadow:0 0 18px 2px var(--vermelho-glow); }
+  .podio-avatar-placeholder{ font-size:24px; }
+  .podio-cartao{ padding:36px 4px 8px; border-radius:10px; }
+  .podio-nome-tag, .podio-area.tres .podio-nome-tag{ font-size:10.5px; padding:3px 8px; margin-bottom:6px; border-radius:5px; max-width:100%; overflow:hidden; text-overflow:ellipsis; }
+  .podio-valor-principal, .podio-area.tres .podio-valor-principal{ font-size:21px; }
+  .podio-vaga[data-rank="1"] .podio-valor-principal, .podio-area.tres .podio-vaga[data-rank="1"] .podio-valor-principal{ font-size:23px; }
+  .podio-valor-secundario, .podio-area.tres .podio-valor-secundario{ font-size:15px; }
+  .podio-label{ font-size:9px; margin-top:1px; letter-spacing:.12em; }
+  .podio-linha{ margin:6px auto; }
+  .card-meta{ margin-top:6px; } .barra{ height:5px; } .barra-texto{ font-size:8.5px; margin-top:3px; gap:3px; } .barra-texto b{ font-size:10px; }
+  .podio-base{ margin-top:6px; border-radius:6px 6px 0 0; }
+  .podio-vaga[data-rank="1"] .podio-base{ height:54px; } .podio-vaga[data-rank="2"] .podio-base{ height:38px; } .podio-vaga[data-rank="3"] .podio-base{ height:26px; }
+  .podio-base .posicao{ font-size:28px; } .podio-vaga[data-rank="2"] .posicao{ font-size:22px; } .podio-vaga[data-rank="3"] .posicao{ font-size:18px; }
+  .painel-escritorio{ gap:8px; }
+  .painel-escritorio > .cartao-base, .painel-escritorio > .indicadores-row{ flex:none !important; }
+  .cartao-base{ border-radius:10px; }
+  .loja-card{ padding:10px 12px; gap:10px; } .loja-icone{ font-size:22px; } .loja-nome{ font-size:20px; }
+  .metrica-card{ padding:12px; gap:6px; } .metrica-topo{ gap:10px; } .metrica-icone{ font-size:26px; }
+  .metrica-label{ font-size:11px; } .metrica-valor{ font-size:34px; }
+  .spark{ height:42px; gap:4px; } .spark-col span{ font-size:8.5px; }
+  .parceiros-card{ padding:12px; gap:6px; } .parceiros-topo{ gap:8px; } .parceiros-topo .ic{ font-size:20px; } .parceiros-topo span{ font-size:11px; }
+  .parceiros-valor{ font-size:24px; } .parceiros-rotulo{ font-size:10px; } .parceiros-valores > div + div{ padding-left:10px; }
+  .indicadores-row{ gap:8px; }
+  .indicador{ padding:10px 4px; gap:4px; border-radius:10px; }
+  .ind-icone{ font-size:20px; } .ind-valor{ font-size:26px; } .ind-meta{ font-size:13px; }
+  .ind-label{ font-size:10px; } .ind-label span{ font-size:8.5px; } .ind-barra .barra{ height:5px; }
+  .rodape-status{ font-size:11px; }
+  .fora-meta-tv{ font-size:10px; right:8px; bottom:8px; gap:8px; }
+  .banner-venda{ font-size:14px; padding:10px 16px; top:12px; gap:8px; max-width:92vw; } .banner-venda .ic{ font-size:20px; }
+  .revelacao-foto, .revelacao-foto-placeholder{ width:150px; height:150px; border-width:4px; }
+  .revelacao-foto-placeholder{ font-size:64px; } .revelacao-nome{ font-size:38px; } .revelacao-valor{ font-size:28px; }
+  .balao{ width:26px; height:33px; }
+}
+</style>
 </head>
 <body>
 
@@ -504,6 +561,7 @@ body{
   <p id="telaErroTexto">Não foi possível sincronizar com a planilha.</p>
 </div>
 
+<script src="../assets/vst-core.js"></script>
 <script>
 /* ============================================================
    CONFIGURAÇÃO
@@ -580,55 +638,7 @@ async function fetchCSV(gid){
     c: linha.map(valor => (valor === '' || valor === undefined || valor === null) ? null : { v: valor })
   }));
 }
-function parseCSV(texto){
-  const linhas = [];
-  let linhaAtual = [], campo = '', dentroAspas = false;
-  for (let i = 0; i < texto.length; i++){
-    const c = texto[i];
-    if (dentroAspas){
-      if (c === '"'){
-        if (texto[i + 1] === '"'){ campo += '"'; i++; }
-        else dentroAspas = false;
-      } else campo += c;
-    } else {
-      if (c === '"') dentroAspas = true;
-      else if (c === ','){ linhaAtual.push(campo); campo = ''; }
-      else if (c === '\r'){ /* o \n do CRLF trata a quebra */ }
-      else if (c === '\n'){ linhaAtual.push(campo); linhas.push(linhaAtual); linhaAtual = []; campo = ''; }
-      else campo += c;
-    }
-  }
-  if (campo !== '' || linhaAtual.length > 0){ linhaAtual.push(campo); linhas.push(linhaAtual); }
-  return linhas;
-}
 
-function cellVal(row, idx){ const c = row.c && row.c[idx]; return c ? c.v : null; }
-function cellNum(row, idx){
-  const v = cellVal(row, idx);
-  if (typeof v === 'number') return v;
-  if (v === null || v === undefined) return 0;
-  let s = String(v).trim();
-  if (s === '') return 0;
-  const eraPercentual = s.endsWith('%');
-  if (eraPercentual) s = s.slice(0, -1).trim();
-  s = s.replace(/^R\$\s*/, '');
-  if (s.includes(',') && s.includes('.')) s = s.replace(/\./g, '').replace(',', '.');   // "1.080,00"
-  else if (s.includes(',')) s = s.replace(',', '.');
-  const n = parseFloat(s);
-  if (isNaN(n)) return 0;
-  return eraPercentual ? n / 100 : n;
-}
-function cellStr(row, idx){
-  const v = cellVal(row, idx);
-  return (v === null || v === undefined) ? '' : String(v).trim();
-}
-function parseGvizDate(row, idx){
-  const v = cellVal(row, idx);
-  if (typeof v !== 'string') return null;
-  const m = v.match(/Date\((\d+),(\d+),(\d+)/);
-  if (!m) return null;
-  return new Date(+m[1], +m[2], +m[3]);
-}
 
 // A coluna Competência (D) às vezes é digitada como texto ("setembro/26")
 // e às vezes como data de verdade na célula — nesse segundo caso o

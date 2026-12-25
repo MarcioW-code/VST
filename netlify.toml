@@ -1,2 +1,17 @@
 [build]
   publish = "."
+
+# Cabeçalhos de segurança e privacidade (sem CSP, para não bloquear as bibliotecas do checklist)
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Robots-Tag = "noindex, nofollow"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=()"
+
+# Arquivos comuns: o navegador confere se mudou antes de usar a cópia guardada
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

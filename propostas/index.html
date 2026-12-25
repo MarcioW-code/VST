@@ -4,11 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gerador de Propostas - VST Group</title>
+<link rel="stylesheet" href="../assets/vst-theme.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --vinho: #6d1f2e;
-    --vinho-escuro: #591825;
-    --vinho-claro: #f3e6e8;
+    --vinho: #C8102E;
+    --vinho-escuro: #8f0a21;
+    --vinho-claro: #fdecef;
     --cinza-claro: #f6f6f6;
     --cinza-borda: #e2e2e2;
     --texto: #262223;
@@ -19,7 +23,7 @@
   body{
     margin:0;
     background:#e9e9e9;
-    font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+    font-family: var(--vst-font, 'Segoe UI', Arial, Helvetica, sans-serif);
     color:var(--texto);
   }
 
@@ -752,5 +756,7 @@ document.querySelectorAll('.form-wrap input').forEach(el => el.addEventListener(
 atualizarPreview();
 </script>
 
+<script src="../assets/auth.js"></script>
+<script src="../assets/vst-bar.js"></script>
 </body>
 </html>

@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/vst-theme.css">
 <style>
   :root{
     --bg:#F5F7F6; --surface:#FFFFFF; --ink:#151A17; --muted:#667069; --border:#C9D1CC;
@@ -594,6 +595,9 @@
   .inicio-tipo svg{ width:26px; height:26px; }
   .inicio-tipo.sel{ border-color:var(--brand); background:var(--brand-light); color:var(--brand-dark); box-shadow:0 0 0 3px rgba(184,0,21,.14); }
   .inicio-card select{ width:100%; }
+  .inicio-quem{ margin:8px 22px 0; font-size:12.5px; color:var(--muted); }
+  .inicio-quem b{ color:var(--brand-dark); }
+  .inicio-quem a{ color:var(--brand-dark); font-weight:700; text-decoration:underline; cursor:pointer; }
   .inicio-ir{ width:100%; margin-top:20px; border:none; border-radius:12px; padding:14px; background:var(--grad); color:#fff; font:700 15px 'Inter',sans-serif; cursor:pointer; }
   .inicio-ir:disabled{ opacity:.4; cursor:not-allowed; }
   .dup-card{ max-width:520px; }
@@ -621,8 +625,8 @@
   html[data-tema="dark"] .inicio-tipo.sel{ background:var(--brand-light); color:var(--brand-dark); }
   html[data-tema="dark"] .inicio-card select{ background-color:#242932; color:var(--ink); }
 </style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js"></script>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
 <style id="melhorias-preenchimento">
   /* etapas sem trava */
   .wz .step-chip.pend{ border-color:#e0a100; } .wz .step-chip.pend i{ background:#e0a100; color:#fff; }
@@ -934,8 +938,9 @@ html[data-tema="dark"] .seg button:not(.on):not(.sel):not(.active), html[data-te
       <button type="button" class="inicio-tipo" data-tipo="movel"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.4" stroke="currentColor" stroke-width="1.8"/><path d="M11 18.5h2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Móvel PJ</button>
       <button type="button" class="inicio-tipo" data-tipo="fixa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 10a10 10 0 0 1 14 0M8 13.5a6 6 0 0 1 8 0"/><circle cx="12" cy="17.5" r="1.2" fill="currentColor"/></svg>Internet Fixa</button>
     </div>
-    <label for="inicioConsultor">Nome do consultor</label>
+    <label for="inicioConsultor" id="inicioConsultorLbl">Nome do consultor</label>
     <select id="inicioConsultor"></select>
+    <div class="inicio-quem" id="inicioQuem" hidden></div>
     <div class="inicio-erro" id="inicioErro">Escolha o tipo de venda e o consultor para continuar.</div>
     <button type="button" class="inicio-ir" id="inicioIr" disabled>Começar</button>
   </div>
@@ -3029,7 +3034,7 @@ async function enviarChecklistMovel(){
           formWrap.style.display = 'none';
           document.querySelector('.topbar').style.display = 'none';
           document.querySelector('.tab-switch-wrap').style.display = 'none';
-          successScreen.style.display = 'block'; if(window.limparRascunhoVST) window.limparRascunhoVST();
+          successScreen.style.display = 'block'; if(window.__vstGuardarUltimo) window.__vstGuardarUltimo('movel'); if(window.limparRascunhoVST) window.limparRascunhoVST();
         },
         aoVoltar: () => { submitBtn.disabled = false; }
       }
@@ -3462,7 +3467,7 @@ async function enviarChecklistFixa(){
           formWrap.style.display = 'none';
           document.querySelector('.topbar').style.display = 'none';
           document.querySelector('.tab-switch-wrap').style.display = 'none';
-          successScreenFixa.style.display = 'block'; if(window.limparRascunhoVST) window.limparRascunhoVST();
+          successScreenFixa.style.display = 'block'; if(window.__vstGuardarUltimo) window.__vstGuardarUltimo('fixa'); if(window.limparRascunhoVST) window.limparRascunhoVST();
         },
         aoVoltar: () => { submitBtnFixa.disabled = false; }
       }
@@ -3659,6 +3664,8 @@ document.addEventListener('input', e => {
     }
     updateProgress(); updateProgressFixa();
   }
+
+  window.__vstColetar = coletar; window.__vstRestaurar = restaurar;
 
   let pendente = null;
   try{
@@ -4217,6 +4224,30 @@ atualizarSecoes();
   const ocultoM = document.getElementById('consultorNome'), ocultoF = document.getElementById('fxConsultorNome');
   let tipo = null, consultorAtual = '';
   try{ consultorAtual = localStorage.getItem(CHAVE) || ''; }catch(e){}
+  /* Quem está logado (PIN) é o consultor padrão; dá para lançar a venda em nome de outro vendedor. */
+  const quem = document.getElementById('inicioQuem'), lblIni = document.getElementById('inicioConsultorLbl');
+  function nomeLogado(){ try{ const u = window.VSTAuth && VSTAuth.atual(); return (u && u.nome) || ''; }catch(e){ return ''; } }
+  function opcaoDoLogado(){
+    const n = nomeLogado().toLowerCase(); if(!n) return '';
+    const o = Array.from(selIni.options).find(x => x.value && x.value.toLowerCase() === n) || Array.from(selIni.options).find(x => x.value && x.value.toLowerCase().split(' ')[0] === n);
+    return o ? o.value : '';
+  }
+  let outroVendedor = false;
+  function atualizarQuem(){
+    const eu = opcaoDoLogado();
+    if(!eu){ quem.hidden = true; lblIni.textContent = 'Nome do consultor'; selIni.style.display = ''; return; }
+    lblIni.textContent = outroVendedor ? 'Subir a venda em nome de:' : 'Consultor';
+    if(outroVendedor){
+      selIni.style.display = '';
+      quem.hidden = false; quem.innerHTML = '<a id="voltarEu">‹ Voltar para mim (' + eu + ')</a>';
+      document.getElementById('voltarEu').onclick = () => { outroVendedor = false; selIni.value = eu; atualizarQuem(); validar(); };
+    } else {
+      selIni.value = eu; selIni.style.display = 'none';
+      quem.hidden = false; quem.innerHTML = 'Venda em nome de <b></b> · <a id="trocarVend">subir para outro vendedor</a>';
+      quem.querySelector('b').textContent = eu;
+      document.getElementById('trocarVend').onclick = () => { outroVendedor = true; atualizarQuem(); selIni.focus(); };
+    }
+  }
   selIni.innerHTML = ocultoM.innerHTML;           // mesma lista (equipe + parceiros)
   selIni.value = Array.from(selIni.options).some(o => o.value === consultorAtual && o.value) ? consultorAtual : '';
   if(!selIni.value) selIni.selectedIndex = 0;
@@ -4233,9 +4264,15 @@ atualizarSecoes();
     tipo = b.dataset.tipo; ov.querySelectorAll('.inicio-tipo').forEach(x => x.classList.toggle('sel', x === b)); validar();
   }));
   selIni.addEventListener('change', validar);
-  function abrir(){
+  function abrir(zerar){
+    if(zerar === true) outroVendedor = false;
+    const eu = opcaoDoLogado();
+    // 1º uso / novo pedido: vendedor logado; ao reabrir pelo chip mantém quem estiver escolhido
+    if(eu && !outroVendedor && (zerar === true || !consultorAtual || consultorAtual === eu)) consultorAtual = eu;
+    else if(eu && consultorAtual !== eu) outroVendedor = true;
     selIni.value = Array.from(selIni.options).some(o => o.value === consultorAtual && o.value) ? consultorAtual : '';
     if(!selIni.value) selIni.selectedIndex = 0;
+    atualizarQuem();
     tipo = (typeof abaAtivaMovel === 'function' && !abaAtivaMovel()) ? 'fixa' : null;
     ov.querySelectorAll('.inicio-tipo').forEach(x => x.classList.toggle('sel', x.dataset.tipo === tipo));
     validar(); ov.classList.add('show');
@@ -4254,9 +4291,12 @@ atualizarSecoes();
   ['checklistForm','formFixa'].forEach(id => { const f = document.getElementById(id); if(f) f.addEventListener('reset', () => setTimeout(() => definirConsultor(consultorAtual), 0)); });
   document.querySelectorAll('form').forEach(f => f.addEventListener('reset', () => setTimeout(() => definirConsultor(consultorAtual), 0)));
   // "Subir próximo": volta a perguntar só o tipo (consultor já vem marcado)
-  ['newFormBtn','newFormBtnFixa'].forEach(id => { const b = document.getElementById(id); if(b) b.addEventListener('click', () => setTimeout(abrir, 50)); });
+  ['newFormBtn','newFormBtnFixa'].forEach(id => { const b = document.getElementById(id); if(b) b.addEventListener('click', () => setTimeout(() => abrir(true), 50)); });
   rotuloChip();
-  abrir();
+  abrir(true);
+  // a lista da planilha chega depois: reaplica o vendedor logado
+  selIni.addEventListener('change', () => { if(!selIni.value) return; const eu = opcaoDoLogado(); outroVendedor = !!eu && selIni.value !== eu; });
+  window.addEventListener('load', () => setTimeout(() => { if(ov.classList.contains('show') && !outroVendedor){ const eu = opcaoDoLogado(); if(eu){ selIni.value = eu; atualizarQuem(); validar(); } } }, 1500));
 })();
 
 /* ===== v8: copiar responsável da empresa -> recebimento técnico (Fixa) ===== */
@@ -5516,5 +5556,105 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){ window.
   }catch(e){}
 })();
 </script>
+<style id="util-v3-css">
+.x-repetir{ display:none; margin-top:8px; width:100%; min-height:46px; padding:0 14px; border-radius:12px; border:1.5px dashed var(--brand); background:transparent; color:var(--brand); font:700 14px 'Inter',sans-serif; text-align:left; cursor:pointer; }
+.x-repetir.show{ display:flex; align-items:center; gap:8px; }
+.x-repetir small{ font-weight:500; opacity:.85; margin-left:auto; }
+.x-top-plano{ display:inline-flex; align-items:center; gap:6px; margin-top:8px; padding:8px 12px; min-height:40px; border-radius:99px; border:1.5px solid var(--brand); background:transparent; color:var(--brand); font:700 13px 'Inter',sans-serif; cursor:pointer; max-width:100%; }
+.x-top-plano span{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+html[data-tema="dark"] .x-repetir, html[data-tema="dark"] .x-top-plano{ color:#FF8794; border-color:#FF6178; }
+</style>
+<script id="util-v3">
+/* ---- Menos digitação: repetir último pedido da empresa + plano mais usado (dados só neste aparelho) ---- */
+(function(){
+  const K_ULT = 'vst_ultimo_por_cnpj_v1', K_USO = 'vst_plano_uso_v1', VALIDADE = 90*24*3600*1000;
+  const ler = (k, pad) => { try{ return JSON.parse(localStorage.getItem(k)) || pad; }catch(e){ return pad; } };
+  const gravar = (k, v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+  const dig = v => String(v || '').replace(/\D/g, '');
+
+  window.__vstGuardarUltimo = function(tipo){
+    try{
+      if(!window.__vstColetar) return;
+      const d = window.__vstColetar();
+      const cnpj = dig(tipo === 'fixa' ? d.fixa.fxCnpj : d.movel.cnpj);
+      if(cnpj.length === 14){
+        const todos = ler(K_ULT, {});
+        todos[cnpj] = { t: Date.now(), tipo, d: tipo === 'fixa' ? { movel:{}, fixa:d.fixa, linhas:[] } : { movel:d.movel, fixa:{}, linhas:d.linhas } };
+        Object.keys(todos).sort((a,b) => todos[b].t - todos[a].t).slice(40).forEach(k => delete todos[k]);   // guarda os 40 mais recentes
+        gravar(K_ULT, todos);
+      }
+      if(tipo !== 'fixa'){
+        const uso = ler(K_USO, {});
+        d.linhas.forEach(l => { const t = l['l-tipoativacao'], pl = l['l-plano']; if(t && pl){ uso[t] = uso[t] || {}; uso[t][pl] = (uso[t][pl] || 0) + 1; } });
+        gravar(K_USO, uso);
+      }
+    }catch(e){}
+  };
+
+  /* --- repetir último pedido da empresa --- */
+  function ligarCnpj(idCnpj, tipo){
+    const el = document.getElementById(idCnpj); if(!el) return;
+    let btn = document.getElementById('xRepetir_' + idCnpj);
+    if(!btn){
+      btn = document.createElement('button'); btn.type = 'button'; btn.className = 'x-repetir'; btn.id = 'xRepetir_' + idCnpj;
+      el.insertAdjacentElement('afterend', btn);
+    }
+    const atualizar = () => {
+      const c = dig(el.value); btn.classList.remove('show');
+      if(c.length !== 14) return;
+      const reg = ler(K_ULT, {})[c];
+      if(!reg || reg.tipo !== tipo || Date.now() - reg.t > VALIDADE) return;
+      const n = reg.d.linhas.length;
+      btn.innerHTML = '↻ Repetir o último pedido desta empresa <small>' + new Date(reg.t).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'}) + (n ? ' · ' + n + ' linha' + (n>1?'s':'') : '') + '</small>';
+      btn.classList.add('show');
+      btn.onclick = () => {
+        const d = JSON.parse(JSON.stringify(reg.d));
+        d.linhas.forEach(l => { l['l-telefone'] = ''; l['l-tt-iccid'] = ''; });   // linhas novas: número e ICCID são outros
+        if(window.__vstRestaurar) window.__vstRestaurar(d);
+        btn.classList.remove('show');
+        if(navigator.vibrate) try{ navigator.vibrate(20); }catch(e){}
+      };
+    };
+    el.addEventListener('input', atualizar);
+    atualizar();
+  }
+  ligarCnpj('cnpj', 'movel'); ligarCnpj('fxCnpj', 'fixa');
+
+  /* --- plano mais usado: sugestão ao escolher o tipo de ativação --- */
+  function sugerirTop(card){
+    const tipoEl = card.querySelector('.l-tipoativacao'), selPl = card.querySelector('.l-plano');
+    if(!tipoEl || !selPl) return;
+    card.querySelectorAll('.x-top-plano').forEach(b => b.remove());
+    const uso = ler(K_USO, {})[tipoEl.value]; if(!uso) return;
+    const opcoes = Array.from(selPl.options).map(o => o.value).filter(Boolean);
+    const top = Object.keys(uso).filter(p => opcoes.includes(p)).sort((a,b) => uso[b] - uso[a])[0];
+    if(!top || selPl.value === top) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'x-top-plano';
+    b.innerHTML = '⭐ <b>Mais usado:</b> <span></span>'; b.querySelector('span').textContent = top.replace(/\s+/g, ' ');
+    b.onclick = () => { selPl.value = top; selPl.dispatchEvent(new Event('input', {bubbles:true})); selPl.dispatchEvent(new Event('change', {bubbles:true})); b.remove(); };
+    selPl.insertAdjacentElement('afterend', b);
+  }
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if(t && t.classList && t.classList.contains('l-tipoativacao')){ const card = t.closest('.linha-card'); setTimeout(() => card && sugerirTop(card), 120); }
+    if(t && t.classList && t.classList.contains('l-plano')){ const card = t.closest('.linha-card'); card && card.querySelectorAll('.x-top-plano').forEach(b => b.remove()); }
+  });
+})();
+</script>
+<script id="lazy-libs">
+/* pdf.js e Tesseract (≈1 MB) saem do caminho da 1ª tela: carregam em segundo plano depois que a página abre */
+(function(){
+  function js(src, cb){ var t = document.createElement('script'); t.src = src; t.async = true; t.onload = cb || null; document.head.appendChild(t); }
+  function carregar(){
+    js('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js', function(){
+      try{ pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js'; }catch(e){}
+    });
+    js('https://cdnjs.cloudflare.com/ajax/libs/tesseract.js/4.1.1/tesseract.min.js');
+  }
+  window.addEventListener('load', function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 800); })(carregar); });
+})();
+</script>
+<script src="../assets/auth.js"></script>
+<script src="../assets/vst-bar.js"></script>
 </body>
 </html>
