@@ -404,7 +404,7 @@ body{
 .tabela-scroll{ overflow-x:auto; max-height:640px; overflow-y:auto; border-radius:var(--radius-lg); }
 .pedidos-tabela{ width:100%; border-collapse:collapse; min-width:980px; }
 .pedidos-tabela thead th{
-  position:sticky; top:0; z-index:2; background:#0d121a;
+  position:sticky; top:0; z-index:2; background:rgba(var(--bg-panel),1);
   text-align:left; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; color:var(--ink-low); font-weight:600;
   padding:13px 16px; border-bottom:1px solid var(--line-strong); white-space:nowrap;
   cursor:pointer; user-select:none; transition:color .15s ease;
@@ -444,7 +444,7 @@ body{
 .pendencias-lista{ display:flex; flex-direction:column; gap:10px; }
 .pendencia-item{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
-  background:rgba(0,0,0,0.18); border-radius:10px; padding:12px 16px; flex-wrap:wrap;
+  background:rgba(var(--w),0.06); border-radius:10px; padding:12px 16px; flex-wrap:wrap;
 }
 .pendencia-cliente{ font-weight:600; font-size:13.5px; }
 .pendencia-meta{ font-size:11.5px; color:var(--ink-mid); margin-top:3px; }
@@ -465,7 +465,7 @@ body{
 .proximas-lista{ display:flex; flex-direction:column; gap:10px; }
 .proxima-item{
   display:flex; align-items:center; justify-content:space-between; gap:14px;
-  background:rgba(0,0,0,0.18); border-radius:10px; padding:12px 16px; flex-wrap:wrap;
+  background:rgba(var(--w),0.06); border-radius:10px; padding:12px 16px; flex-wrap:wrap;
 }
 .proxima-cliente{ font-weight:600; font-size:13.5px; }
 .proxima-meta{ font-size:11.5px; color:var(--ink-mid); margin-top:3px; }
@@ -755,12 +755,7 @@ table.heat td{ text-align:center; padding:11px 8px; border-radius:9px; font-size
 .eq-pct{ font-size:11px; color:var(--ink-mid); display:block; }
 
 /* ---------- Modo TV ---------- */
-body.modo-tv .side-nav, body.modo-tv .topbar-acoes > *:not(#tvSairBtn):not(.live-pill), body.modo-tv .rodape-vst, body.modo-tv .atalhos-faixa{ display:none !important; }
-body.modo-tv .layout{ grid-template-columns:1fr; }
-body.modo-tv .app{ max-width:none; padding:14px 28px; }
 body.modo-tv{ zoom:1.12; }
-#tvSairBtn{ display:none; }
-body.modo-tv #tvSairBtn{ display:inline-flex !important; }
 
 /* ---------- tela de login e extras ---------- */
 .login-card h2{ font-family:'Sora',sans-serif; }
@@ -879,7 +874,7 @@ html[data-tema="claro"] .fila-caixa{ background:#fff; }
 .lembrete-status{ display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; padding:12px 16px; margin-bottom:14px; border-radius:14px; border:1px solid var(--signal-amber); background:rgba(255,182,39,.1); font-size:13.5px; }
 .parados-card{ padding:14px 16px; margin-bottom:18px; }
 .parados-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; margin-top:6px; }
-.parados-grupo{ background:rgba(0,0,0,.16); border-radius:12px; padding:10px 12px; min-width:0; }
+.parados-grupo{ background:rgba(var(--w),.06); border-radius:12px; padding:10px 12px; min-width:0; }
 .parados-vend{ display:flex; align-items:center; gap:8px; margin-bottom:6px; font-size:13.5px; }
 .parados-qtd{ margin-left:auto; background:var(--signal-coral); color:#fff; border-radius:99px; font-size:11px; font-weight:700; padding:1px 9px; }
 .parado-item{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-top:1px solid var(--line); }
@@ -1003,6 +998,46 @@ html[data-tema="claro"] .mm-kpi{ background:#fff; }
 .mm-pend-item a{ flex:none; min-height:40px; display:inline-flex; align-items:center; padding:0 13px; border-radius:99px; background:#1FB67A; color:#fff; font-weight:700; font-size:12.5px; text-decoration:none; }
 .mm-mais{ display:flex; width:100%; justify-content:center; align-items:center; min-height:46px; margin-top:8px; border-radius:14px; border:1px solid var(--line); background:rgba(var(--w),.05); color:var(--ink-high); font:700 13.5px 'Inter',sans-serif; }
 @media (max-width:380px){ .mm-prog{ flex-direction:column; } .mm-anel{ width:150px; height:150px; } .mm-leg{ width:100%; } }
+/* ---------- menu agrupado (poucas abas + sub-abas) ---------- */
+.side-nav > [data-tab], .side-nav > .nav-grupo{ display:none !important; }
+.side-nav > .nav-g{ display:flex; }
+#navAtalhosLinks{ display:none !important; }   /* os links ficam só na aba Links */
+.sub-abas{ display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 0 14px; padding:2px 0; }
+.sub-abas::-webkit-scrollbar{ display:none; }
+.sub-abas button{ flex:none; padding:7px 14px; border-radius:99px; border:1px solid var(--line); background:rgba(var(--bg-panel),.6); color:var(--ink-mid); font:600 12.5px 'Inter',sans-serif; cursor:pointer; }
+.sub-abas button.on{ background:linear-gradient(135deg,#FF2340,#B80015); color:#fff; border-color:transparent; }
+body.modo-rapido .sub-abas, /* ---------- barra superior compacta (1 linha) ---------- */
+.topbar{ padding:6px 12px !important; margin-bottom:12px !important; flex-wrap:nowrap !important; gap:10px !important; min-height:0; }
+.topbar .brand{ gap:9px; min-width:0; flex:none; }
+.topbar .logo-chip{ padding:2px 8px; border-radius:9px; }
+.topbar .logo-chip img{ height:28px; }
+.topbar .brand-text h1{ font-size:15px; line-height:1.1; margin:0; white-space:nowrap; }
+.topbar .brand-text p{ display:none; }
+.topbar-acoes{ flex-wrap:nowrap !important; gap:6px !important; min-width:0; justify-content:flex-end; }
+.topbar-acoes > *{ flex:none; }
+.topbar .icon-btn, .topbar .logout-btn, .topbar .parcial-btn{ height:30px; padding:0 11px; font-size:12px; white-space:nowrap; }
+.topbar .live-pill{ padding:5px 10px 5px 8px; font-size:10.5px; white-space:nowrap; }
+.topbar .unid-seg button{ padding:5px 10px; font-size:11.5px; white-space:nowrap; }
+.topbar #usuarioLogadoLabel{ font-size:12px; white-space:nowrap; }
+.topbar #topAvatar .foto{ width:26px; height:26px; font-size:12px; }
+@media (max-width:1100px){ .topbar .brand-text{ display:none; } .topbar .live-pill #syncLabel{ display:none; } .topbar .live-pill{ padding:7px; } }
+@media (max-width:760px){ .topbar .ut, .topbar .live-pill, .topbar #debugBtn{ display:none !important; } .topbar #usuarioNome{ display:none; } .topbar .unid-seg button{ padding:5px 8px; font-size:11px; } .topbar .logo-chip img{ height:24px; } .topbar .icon-btn, .topbar .logout-btn, .topbar .parcial-btn{ padding:0 9px; } }
+/* ---------- tema claro: correções de cor ---------- */
+body:not(.modo-rapido) .rp-hub{ display:none !important; }
+html[data-tema="claro"] thead th, html[data-tema="claro"] .pedidos-tabela thead th{ background:#F1EAEA !important; color:var(--ink-mid) !important; border-bottom-color:var(--line-strong) !important; }
+html[data-tema="claro"] .parados-grupo{ background:rgba(var(--w),.05); }
+html[data-tema="claro"] .btn-exp{ background:rgba(var(--w),.05); border-color:rgba(var(--w),.22); color:var(--ink-high); }
+html[data-tema="claro"] .btn-exp:hover{ background:rgba(var(--w),.1); }
+html[data-tema="claro"] .unid-seg button.on{ background:#fff; color:#B80015; }
+html[data-tema="claro"] .unid-seg button:hover:not(.on){ background:rgba(255,255,255,.16); }
+html[data-tema="claro"] .panel-note b, html[data-tema="claro"] .panel-note strong{ color:var(--ink-high); }
+html[data-tema="claro"] [style*="color:#1fd08a"], html[data-tema="claro"] [style*="color: #1fd08a"], html[data-tema="claro"] [style*="color:#3DDC97"]{ color:#0E9F68 !important; }
+html[data-tema="claro"] [style*="color:#ffb300"], html[data-tema="claro"] [style*="color:#FFB627"], html[data-tema="claro"] [style*="color: #ffb300"]{ color:#9A5B00 !important; }
+html[data-tema="claro"] [style*="color:#ff6178"], html[data-tema="claro"] [style*="color:#FF6178"]{ color:#D91E3A !important; }
+html[data-tema="claro"] .sub-abas button:not(.on), html[data-tema="claro"] .rp-chips button:not(.on){ background:#fff; color:var(--ink-mid); border-color:var(--line-strong); }
+html[data-tema="claro"] .side-nav .nav-btn{ color:var(--ink-mid); }
+html[data-tema="claro"] .side-nav .nav-btn.active{ color:#fff; }
+@media (max-width:520px){ .topbar .logo-chip{ display:none; } .topbar{ padding:6px 8px !important; } .topbar-acoes{ width:100%; justify-content:space-between; } }
 </style>
 <style id="rapido-css">
 /* ===== Resumo rápido — 1 tela de celular, sem rolar ===== */
@@ -1121,18 +1156,17 @@ body.modo-rapido .layout{ gap:0; }
       </div>
     </div>
     <div class="topbar-acoes">
+      <a id="hubBtn" class="icon-btn" href="../" title="Voltar ao hub" style="text-decoration:none;display:inline-flex;align-items:center;gap:6px;">← Voltar</a>
       <span id="usuarioLogadoLabel" style="font-size:12px; color:var(--ink-mid);"><span id="topAvatar"></span><span id="usuarioNome"></span></span>
       <div class="live-pill">
         <span class="live-dot"></span>
         <span id="syncLabel">atualizado agora</span>
       </div>
       <div id="unidadeSeletor" class="unid-seg" style="display:none;" title="Unidade em exibição">
-        <button data-u="escritorio" type="button">🏢 Escritório</button><button data-u="comercial" type="button">🤝 Comercial Marcio</button>
+        <button data-u="escritorio" type="button" title="Escritório">🏢<span class="ut"> Escritório</span></button><button data-u="comercial" type="button" title="Comercial Marcio">🤝<span class="ut"> Comercial Marcio</span></button>
       </div>
-      <button id="parcialBtn" class="parcial-btn" title="Enviar a parcial de vendas no Telegram agora" style="display:none;">📨 Parcial</button>
-      <button id="tvBtn" class="icon-btn" title="Modo TV: troca de página sozinho" style="display:none;">📺 Modo TV</button>
-      <button id="tvSairBtn" class="icon-btn" title="Sair do Modo TV (Esc)">✕ Sair do Modo TV</button>
-      <button id="temaBtn" class="icon-btn" title="Alternar tema claro/escuro">☀️ Claro</button>
+      <button id="parcialBtn" class="parcial-btn" title="Enviar a parcial de vendas no Telegram agora" style="display:none;">📨</button>
+      <button id="temaBtn" class="icon-btn" title="Alternar tema claro/escuro">☀️</button>
       <button id="debugBtn" class="logout-btn" title="Diagnóstico" style="display:none;">🔍</button>
       <button id="logoutBtn" class="logout-btn" title="Sair">⏻</button>
     </div>
@@ -1157,11 +1191,12 @@ body.modo-rapido .layout{ gap:0; }
       <button class="nav-btn" data-tab="alianca" data-roles="gerencial"><span class="nav-ico">🤝</span>Aliança</button>
       <button class="nav-btn" data-tab="usuarios" data-roles="gerencial"><span class="nav-ico">🔑</span>Usuários e PIN</button>
       <div class="nav-grupo">Atalhos</div>
-      <button class="nav-btn" data-tab="atalhos" data-roles="gerencial,vendedor,parceiro"><span class="nav-ico">🔗</span>Links importantes</button>
+      <button class="nav-btn" data-tab="atalhos" data-roles=""><span class="nav-ico">🔗</span>Links importantes</button>
       <div id="navAtalhosLinks" style="display:contents"></div>
     </nav>
 
     <main class="main">
+  <div class="sub-abas" id="subAbas" style="display:none"></div>
   <div class="tab-panel active" id="tab-painel">
     <div class="painel-body">
       <div id="lembreteStatusWrap"></div>
@@ -1654,7 +1689,8 @@ function atualizarSeletorUnidade(){
   const lmm2 = document.getElementById('navMeuMesBtn');
   if (lmm2) lmm2.classList.toggle('nav-oculto', ger && UNIDADE_ATUAL === 'comercial');
   const lrp2 = document.getElementById('navRapidoBtn');
-  if (lrp2) lrp2.classList.toggle('nav-oculto', ger && UNIDADE_ATUAL === 'comercial');   // aba "Vendedores" só faz sentido no Escritório
+  if (lrp2) lrp2.classList.remove('nav-oculto');   // Resumo rápido: a gerência vê Escritório e Comercial juntos
+  if (typeof montarNavGrupos === 'function'){ montarNavGrupos(); if (typeof abaAtual !== 'undefined') atualizarNavGrupos(abaAtual); }
 }
 function trocarUnidade(u){
   if (!UNIDADES[u] || u === UNIDADE_ATUAL) return;
@@ -1666,7 +1702,7 @@ function trocarUnidade(u){
   indConsultor = '';
   competenciaSelecionada = null;
   atualizarSeletorUnidade();
-  if (u === 'comercial' && (abaAtual === 'minhameta' || abaAtual === 'meumes' || abaAtual === 'rapido')) ativarAba('painel', { semScroll:true });
+  if (u === 'comercial' && (abaAtual === 'minhameta' || abaAtual === 'meumes')) ativarAba('painel', { semScroll:true });
   renderTudo();
 }
 
@@ -3963,13 +3999,16 @@ function renderPorCompetencia(){
 /* ---------- MINHA META ---------- */
 let vendedorEmFoco = null;
 function listaVendedoresVisiveis(){
-  if (USUARIO_ATUAL && USUARIO_ATUAL.papel === 'vendedor') return [USUARIO_ATUAL.nome];
-  return VENDEDORES_DIRETOS.slice();
+  const papel = USUARIO_ATUAL && USUARIO_ATUAL.papel;
+  if (papel === 'vendedor') return [USUARIO_ATUAL.nome];
+  if (papel === 'gerencial') return VENDEDORES_DIRETOS.slice();
+  return [];   // parceiro (ou sessão sem papel): nunca mostra a tela de um vendedor
 }
 function renderMinhaMeta(){
   const wrap = document.getElementById('minhaMetaWrap');
   if (!wrap || !DB.metas || !DB.rateTables.dentro) return;
   const nomes = listaVendedoresVisiveis();
+  if (!nomes.length){ wrap.innerHTML = ''; return; }
   if (!vendedorEmFoco || !nomes.includes(vendedorEmFoco)) vendedorEmFoco = nomes[0];
   const comp = competenciaSelecionada;
   const c = cenariosVendedor(vendedorEmFoco, comp);
@@ -4183,10 +4222,116 @@ function hojeESemana(nome, c, faltaP, mes){
   return { vendidoHoje, metaDia, rank };
 }
 
+/* ---------- RESUMO RÁPIDO DA GERÊNCIA: Escritório + Comercial Marcio juntos ---------- */
+let rapidoGeral = true;
+function dadosUnidadeGeral(unid, comp){
+  const F = DB._full || { pedidos: DB.pedidos };
+  const salvo = DB.pedidos;
+  DB.pedidos = F.pedidos.filter(p => unidadeDoVendedor(p.vendedor) === unid);
+  try {
+    const val = pedidosValidos(comp);
+    const dia = (dt) => { if (!dt) return null; const d = new Date(dt); d.setHours(0,0,0,0); return d.getTime(); };
+    const h0 = new Date(); h0.setHours(0,0,0,0);
+    const seg = new Date(h0); seg.setDate(seg.getDate() - ((seg.getDay() + 6) % 7));
+    const camp = ['Nova','Incremento','Portin','Fixa'];
+    const soma = (l, f, k) => l.filter(f).reduce((a,p) => a + (p[k] || 0), 0);
+    const ehOk = p => p.situacao === 'Ok', ehPe = p => p.situacao === 'Pendente';
+    const pend = val.filter(ehPe).sort((a,b) => (a.dataVenda||0) - (b.dataVenda||0));
+    const sem = {};
+    val.forEach(p => { const d = dia(p.dataVenda); if (d != null && d >= seg.getTime()) sem[p.vendedor] = (sem[p.vendedor] || 0) + (p.receita || 0); });
+    const rank = Object.keys(sem).map(n => ({ n, v: sem[n] })).sort((a,b) => b.v - a.v);
+    if (unid === 'escritorio') VENDEDORES_DIRETOS.forEach(n => { if (!(n in sem)) rank.push({ n, v: 0 }); });
+    const doCamp = val.filter(p => camp.includes(p.indicador));
+    return {
+      ativo: soma(val, ehOk, 'receita'), pend: soma(val, ehPe, 'receita'), vendido: soma(val, () => true, 'receita'),
+      hoje: soma(val, p => dia(p.dataVenda) === h0.getTime(), 'receita'),
+      acAtivo: soma(doCamp, ehOk, 'qtd'), acPend: soma(doCamp, ehPe, 'qtd'),
+      acHoje: soma(doCamp, p => dia(p.dataVenda) === h0.getTime(), 'qtd'),
+      nPend: pend.length, maisAntigo: pend.length ? diasDesde(pend[0].dataVenda) : null,
+      rank, nPedidos: val.length,
+      marcio: (unid === 'comercial') ? calcularComissaoMarcio(val.filter(p => p.vendedor)) : null,
+      marcioAtivo: (unid === 'comercial') ? calcularComissaoMarcio(val.filter(p => p.vendedor && p.situacao === 'Ok')) : null
+    };
+  } finally { DB.pedidos = salvo; }
+}
+function renderRapidoGeral(wrap){
+  const comp = competenciaSelecionada, mes = infoMes(comp), rs = mes.restantes;
+  const T = DB.rateTables.dentro.thresholds;
+  const sub = esc(comp ? competenciaParaLabel(comp) : 'este mês') + ' · ' + (mes.atual ? rs + (rs===1?' dia útil':' dias úteis') : (mes.passado ? 'mês fechado' : 'não começou'));
+  const E = dadosUnidadeGeral('escritorio', comp), C = dadosUnidadeGeral('comercial', comp);
+  const meta = metasDoMes(comp).loja.receita || 0;
+  const pctE = meta ? E.vendido / meta : 0, pctEA = meta ? E.ativo / meta : 0;
+  const idx = faixaMetaIndex(pctE, T), faixaE = pctE < T[0] ? '<' + FAIXAS_LABEL[0] : FAIXAS_LABEL[idx];
+  const falta = Math.max(meta - E.vendido, 0);
+  const prox = proximaFaixaInfo({ receitaP: E.vendido }, meta, mes, T);
+  const metaDiaE = (mes.atual && rs > 0 && (falta + E.hoje) > 0) ? (falta + E.hoje) / rs : 0;
+  const bar = (v, m) => { const pc = m ? Math.min(v / m * 100, 100) : (v > 0 ? 100 : 0); return `<div class="bar ${pc >= 100 ? 'ok' : ''}"><i style="width:${pc.toFixed(0)}%"></i></div>`; };
+  const semHtml = (r, n) => `<div class="rp-sem" style="grid-template-columns:repeat(${Math.min(Math.max(r.length,1),n)},1fr)">${r.slice(0,n).map((x,i) => `<div>${i+1}º ${esc(String(x.n).split(' ')[0])}<b>${fmtReaisCompacto(x.v)}</b></div>`).join('')}</div>`;
+  const pendTxt = (u) => u.nPend ? `⏳ ${u.nPend} pendente${u.nPend>1?'s':''} · ${fmtReais(u.pend)}${u.maisAntigo != null ? ' · o mais antigo há ' + u.maisAntigo + 'd' : ''}` : '✓ Nada pendente';
+  const META_C = META_COMERCIAL_GROSS, acV = C.acAtivo + C.acPend, pctC = acV / META_C, pctCA = C.acAtivo / META_C;
+  const faltaC = Math.max(META_C - acV, 0);
+  const metaDiaC = (mes.atual && rs > 0 && (faltaC + C.acHoje) > 0) ? (faltaC + C.acHoje) / rs : 0;
+  wrap.innerHTML = `
+    <div class="rp-chips"><button class="on" data-rpg="1">🏢 Geral</button>${listaVendedoresVisiveis().map(n => `<button data-rpv="${esc(n)}">${esc(n)}</button>`).join('')}</div>
+    <div class="rp-top"><div class="rp-nome"><b>Visão geral da VST</b><span>${sub}</span></div><a class="rp-btn rp-hub" href="../" title="Voltar ao hub" style="display:inline-flex;align-items:center;text-decoration:none">← Voltar</a></div>
+
+    <div class="glass rp-card">
+      <div class="rp-com-cab"><h3>🏢 Escritório</h3><span class="mm-sel ${pctE >= 1 ? 'ok' : 'trava'}">Faixa ${faixaE}</span></div>
+      <div class="rp-meta">
+        <div class="mm-anel" style="--a:${Math.min(pctEA,1)*100};--p:${Math.min(pctE,1)*100}"><b>${Math.round(pctE*100)}%<small>da meta</small></b></div>
+        <div class="rp-nums">
+          <div><span>Meta</span><b>${fmtReais(meta)}</b></div>
+          <div class="a"><span>Vendido</span><b>${fmtReais(E.vendido)}</b></div>
+          <div class="g"><span>Ativo</span><b>${fmtReais(E.ativo)}</b></div>
+          <div class="f"><span>Falta p/ meta</span><b>${pctE>=1?'✓':fmtReais(falta)}</b></div>
+        </div>
+      </div>
+      <div class="rp-ritmo">${pctE >= 1 ? '🏆 Meta do escritório batida em vendas!' : (mes.atual && rs > 0 ? `Faltam <b>${fmtReais(falta)}</b> · cerca de <b>${fmtReais(falta/rs)}</b> por dia útil` : `Faltam <b>${fmtReais(falta)}</b> para a meta`)}</div>
+      ${proximaFaixaHtml(prox, 'rp-prox')}
+    </div>
+    <div class="glass rp-card rp-hoje">
+      <div class="l1"><span>${metaDiaE && E.hoje >= metaDiaE ? '🎯 Meta do dia batida!' : '🎯 Hoje · Escritório'}</span><span><b>${fmtReais(E.hoje)}</b>${metaDiaE ? ' / ' + fmtReais(metaDiaE) : ''}</span></div>
+      ${bar(E.hoje, metaDiaE)}
+      <div class="l1" style="margin-bottom:6px"><span>🏆 Semana · vendedores</span><span></span></div>
+      ${semHtml(E.rank, 3)}
+      <div class="mm-nota" style="margin-top:8px">${pendTxt(E)}</div>
+    </div>
+
+    <div class="glass rp-card">
+      <div class="rp-com-cab"><h3>🤝 Comercial Marcio</h3><span class="mm-sel ${pctC >= 1 ? 'ok' : 'trava'}">Campanha ${fmtNum(META_C)} acessos</span></div>
+      <div class="rp-sem" style="margin-bottom:10px"><div>💰 Receita vendida<b>${fmtReais(C.vendido)}</b></div><div>💼 Sobra Marcio (ativo)<b>${fmtReais(C.marcioAtivo.liquido)}</b></div><div>🤝 Comissão parceiros (ativo)<b>${fmtReais(C.marcioAtivo.pago)}</b></div></div>
+      <div class="rp-meta">
+        <div class="mm-anel" style="--a:${Math.min(pctCA,1)*100};--p:${Math.min(pctC,1)*100}"><b>${Math.round(pctC*100)}%<small>da meta</small></b></div>
+        <div class="rp-nums">
+          <div><span>Meta</span><b>${fmtNum(META_C)}</b></div>
+          <div class="a"><span>Vendidos</span><b>${fmtNum(acV)}</b></div>
+          <div class="g"><span>Ativos</span><b>${fmtNum(C.acAtivo)}</b></div>
+          <div class="f"><span>Faltam</span><b>${pctC>=1?'✓':fmtNum(faltaC)}</b></div>
+        </div>
+      </div>
+      <div class="rp-ritmo">${pctC >= 1 ? '🏆 Campanha batida em vendas!' : (mes.atual && rs > 0 ? `Faltam <b>${fmtNum(faltaC)}</b> acessos · cerca de <b>${fmtNum(Math.ceil(faltaC/rs))}</b> por dia útil` : `Faltam <b>${fmtNum(faltaC)}</b> acessos`)}</div>
+      <div class="mm-nota">Só pedidos ativos: recebido da operadora ${fmtReais(C.marcioAtivo.bruto)} − parceiros ${fmtReais(C.marcioAtivo.pago)} = sobra.</div>
+    </div>
+    <div class="glass rp-card rp-hoje">
+      <div class="l1"><span>${metaDiaC && C.acHoje >= metaDiaC ? '🎯 Meta do dia batida!' : '🎯 Hoje · Comercial'}</span><span><b>${fmtNum(C.acHoje)}</b> acessos${metaDiaC ? ' / ' + fmtNum(Math.ceil(metaDiaC)) : ''}</span></div>
+      ${bar(C.acHoje, metaDiaC)}
+      <div class="l1" style="margin-bottom:6px"><span>🏆 Semana · parceiros</span><span></span></div>
+      ${C.rank.length ? semHtml(C.rank, 3) : '<div class="rp-vazio">Sem vendas de parceiros nesta semana.</div>'}
+      <div class="mm-nota" style="margin-top:8px">${pendTxt(C)}</div>
+    </div>`;
+  wrap.querySelectorAll('[data-rpv]').forEach(b => b.addEventListener('click', () => {
+    rapidoGeral = false; vendedorEmFoco = b.dataset.rpv;
+    if (UNIDADE_ATUAL !== 'escritorio') trocarUnidade('escritorio');
+    renderRapido();
+  }));
+}
+
 function renderRapido(){
   const wrap = document.getElementById('rapidoWrap');
   if (!wrap || !DB.metas || !DB.rateTables || !DB.rateTables.dentro) return;
   const nomes = listaVendedoresVisiveis();
+  if (!nomes.length){ wrap.innerHTML = ''; return; }
+  if (USUARIO_ATUAL && USUARIO_ATUAL.papel === 'gerencial' && rapidoGeral){ renderRapidoGeral(wrap); return; }
   if (!vendedorEmFoco || !nomes.includes(vendedorEmFoco)) vendedorEmFoco = nomes[0];
   const comp = competenciaSelecionada;
   const c = cenariosVendedor(vendedorEmFoco, comp);
@@ -4223,9 +4368,9 @@ function renderRapido(){
     const dt = p.dataVenda ? new Date(p.dataVenda).toLocaleDateString('pt-BR', { day:'2-digit', month:'2-digit' }) : '—';
     return `<div class="rp-ped"><div class="e">${esc(p.cliente)}</div><div class="d ${cls}">${dt}${d != null ? ' · ' + d + 'd' : ''}</div><div class="st">${esc(p.indicador || '')}${p.status ? ' · ' : ''}${p.status ? statusHtml(p.status) : '<i>sem status</i>'}</div></div>`;
   }).join('');
-  const chips = ehGer ? `<div class="rp-chips">${nomes.map(n => `<button data-rpv="${esc(n)}" class="${n===vendedorEmFoco?'on':''}">${esc(n)}</button>`).join('')}</div>` : '';
+  const chips = ehGer ? `<div class="rp-chips"><button data-rpg="1">🏢 Geral</button>${nomes.map(n => `<button data-rpv="${esc(n)}" class="${n===vendedorEmFoco?'on':''}">${esc(n)}</button>`).join('')}</div>` : '';
   wrap.innerHTML = chips + `
-    <div class="rp-top">${avatarHtml(vendedorEmFoco,'rp')}<div class="rp-nome"><b>${ehGer ? esc(vendedorEmFoco) : 'Olá, ' + esc(String(vendedorEmFoco).split(' ')[0]) + '!'}</b><span>${sub}</span></div><button class="rp-btn" data-rpir="meumes">Detalhes ›</button></div>
+    <div class="rp-top">${avatarHtml(vendedorEmFoco,'rp')}<div class="rp-nome"><b>${ehGer ? esc(vendedorEmFoco) : 'Olá, ' + esc(String(vendedorEmFoco).split(' ')[0]) + '!'}</b><span>${sub}</span></div><a class="rp-btn rp-hub" href="../" title="Voltar ao hub" style="display:inline-flex;align-items:center;text-decoration:none">←</a><button class="rp-btn" data-rpir="meumes">Detalhes ›</button></div>
     <div class="glass rp-card">
       <div class="rp-meta">
         <div class="mm-anel" style="--a:${Math.min(pctA,1)*100};--p:${Math.min(pctP,1)*100}"><b>${Math.round(pctP*100)}%<small>da meta</small></b></div>
@@ -4251,6 +4396,7 @@ function renderRapido(){
     </div>`;
   checarFesta(vendedorEmFoco, comp, pctP, T, mes);
   wrap.querySelectorAll('[data-rpv]').forEach(b => b.addEventListener('click', () => { vendedorEmFoco = b.dataset.rpv; renderRapido(); }));
+  wrap.querySelectorAll('[data-rpg]').forEach(b => b.addEventListener('click', () => { rapidoGeral = true; renderRapido(); }));
   wrap.querySelectorAll('[data-rpir]').forEach(b => b.addEventListener('click', () => ativarAba(b.dataset.rpir)));
 }
 
@@ -4259,6 +4405,7 @@ function renderMeuMes(){
   const wrap = document.getElementById('meuMesWrap');
   if (!wrap || !DB.metas || !DB.rateTables || !DB.rateTables.dentro) return;
   const nomes = listaVendedoresVisiveis();
+  if (!nomes.length){ wrap.innerHTML = ''; return; }
   if (!vendedorEmFoco || !nomes.includes(vendedorEmFoco)) vendedorEmFoco = nomes[0];
   const comp = competenciaSelecionada;
   const c = cenariosVendedor(vendedorEmFoco, comp);
@@ -4585,7 +4732,7 @@ function aplicarCoresGraficos(){
 function definirTema(t){
   if (t === 'claro') document.documentElement.setAttribute('data-tema','claro'); else document.documentElement.removeAttribute('data-tema');
   try { localStorage.setItem('vst_tema', t); } catch(e){}
-  const b = document.getElementById('temaBtn'); if (b) b.textContent = t === 'claro' ? '🌙 Escuro' : '☀️ Claro';
+  const b = document.getElementById('temaBtn'); if (b) b.textContent = t === 'claro' ? '🌙' : '☀️';
   aplicarCoresGraficos();
   if (DB && DB.carregadoEm){ renderMeta(); if (abaAtual === 'graficos') renderGraficos(); }
 }
@@ -4608,8 +4755,58 @@ function aplicarNavPerfil(){
   if (lv) lv.textContent = papel === 'gerencial' ? 'Vendedores' : 'Minha meta';
   const lmm = document.getElementById('navMeuMesLabel');
   const lrp = document.getElementById('navRapidoLabel');
-  if (lrp) lrp.textContent = papel === 'gerencial' ? 'Resumo rápido (vendedor)' : 'Resumo rápido';
+  if (lrp) lrp.textContent = 'Resumo rápido';
   if (lmm) lmm.textContent = papel === 'gerencial' ? 'Tela do vendedor' : 'Meu mês';
+  montarNavGrupos();
+}
+/* ---------- MENU AGRUPADO ---------- */
+const GRUPOS_NAV = [
+  { id:'resumo',  ico:'⚡', nome:'Resumo',            roles:['gerencial'], tabs:[['rapido','Resumo']] },
+  { id:'meupainel', ico:'⚡', nome:'Meu painel',       roles:['vendedor'],  tabs:[['rapido','Resumo'],['meumes','Meu mês'],['minhameta','Minha meta']] },
+  { id:'visaop',  ico:'🏠', nome:'Visão geral',       roles:['parceiro'],  tabs:[['painel','Visão geral'],['indicadores','Indicadores'],['ranking','Ranking'],['graficos','Gráficos']] },
+  { id:'comissaop', ico:'💰', nome:'Minha comissão',  roles:['parceiro'],  tabs:[['meta','Minha comissão']] },
+  { id:'vendas',  ico:'🧾', nome:'Pedidos',           roles:['gerencial','vendedor','parceiro'], tabs:[['pedidos','Pedidos'],['fixa','Fixa']], badge:true },
+  { id:'metas',   ico:'🎯', nome:'Metas e equipe',    roles:['gerencial'], tabs:[['meta','Metas e equipe'],['minhameta','Vendedores'],['meumes','Tela do vendedor'],['ranking','Ranking']] },
+  { id:'analises',ico:'📈', nome:'Análises',          roles:['gerencial'], tabs:[['painel','Visão geral'],['indicadores','Indicadores'],['graficos','Gráficos'],['anuncio','Anúncio']] },
+  { id:'rankv',   ico:'🏆', nome:'Ranking e análises',roles:['vendedor'],  tabs:[['ranking','Ranking'],['painel','Visão geral'],['indicadores','Indicadores'],['graficos','Gráficos']] },
+  { id:'gestao',  ico:'⚙️', nome:'Gestão',            roles:['gerencial'], tabs:[['status','Atualizar status'],['alianca','Aliança'],['usuarios','Usuários e PIN']] }
+];
+const GRUPO_ULTIMA = {};
+function gruposDoPerfil(){
+  const papel = papelAtual();
+  return GRUPOS_NAV.filter(g => g.roles.includes(papel)).map(g => Object.assign({}, g, { tabs: g.tabs.filter(t => abaPermitida(t[0])) })).filter(g => g.tabs.length);
+}
+function grupoDaAba(id){ return gruposDoPerfil().find(g => g.tabs.some(t => t[0] === id)); }
+function montarNavGrupos(){
+  const nav = document.getElementById('sideNav'); if (!nav) return;
+  nav.querySelectorAll('.nav-g').forEach(e => e.remove());
+  const ref = document.getElementById('navAtalhosLinks');
+  gruposDoPerfil().forEach(g => {
+    const b = document.createElement('button');
+    b.className = 'nav-btn nav-g'; b.dataset.g = g.id; b.type = 'button';
+    b.innerHTML = '<span class="nav-ico">' + g.ico + '</span>' + g.nome + (g.badge ? '<span class="nav-badge" id="badgePedidosG" style="display:none"></span>' : '');
+    b.addEventListener('click', () => {
+      const ult = GRUPO_ULTIMA[g.id];
+      ativarAba(g.tabs.some(t => t[0] === ult) ? ult : g.tabs[0][0]);
+    });
+    nav.insertBefore(b, ref);
+  });
+  espelharBadgePedidos();
+}
+function espelharBadgePedidos(){
+  const o = document.getElementById('badgePedidos'), d = document.getElementById('badgePedidosG');
+  if (!o || !d) return;
+  d.textContent = o.textContent; d.style.display = (o.style.display === 'none' || !o.textContent.trim() || o.textContent.trim() === '0') ? 'none' : '';
+}
+function atualizarNavGrupos(id){
+  const g = grupoDaAba(id);
+  document.querySelectorAll('.side-nav .nav-g').forEach(b => b.classList.toggle('active', !!g && b.dataset.g === g.id));
+  const bar = document.getElementById('subAbas'); if (!bar) return;
+  if (!g || g.tabs.length < 2){ bar.style.display = 'none'; bar.innerHTML = ''; return; }
+  GRUPO_ULTIMA[g.id] = id;
+  bar.style.display = '';
+  bar.innerHTML = g.tabs.map(t => '<button type="button" data-sub="' + t[0] + '" class="' + (t[0] === id ? 'on' : '') + '">' + t[1] + '</button>').join('');
+  bar.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => ativarAba(b.dataset.sub, { semScroll:true })));
 }
 function abaPermitida(id){
   const b = document.querySelector('.side-nav [data-tab="'+id+'"]');
@@ -4621,7 +4818,8 @@ function ativarAba(id, opts){
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + id));
   document.querySelectorAll('.side-nav [data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
   try { history.replaceState(null, '', '#' + id); } catch(e){}
-  const ativo = document.querySelector('.side-nav [data-tab].active');
+  atualizarNavGrupos(id);
+  const ativo = document.querySelector('.side-nav .nav-g.active');
   if (ativo && ativo.scrollIntoView && window.innerWidth <= 960) ativo.scrollIntoView({ inline:'center', block:'nearest' });
   if (!opts || !opts.semScroll) window.scrollTo({ top:0, behavior:'auto' });
   if (id === 'graficos') renderGraficos();
@@ -4630,7 +4828,7 @@ function ativarAba(id, opts){
   if (id === 'minhameta') renderMinhaMeta();
   if (id === 'meumes') renderMeuMes();
   if (id === 'rapido') renderRapido();
-  document.body.classList.toggle('modo-rapido', id === 'rapido' && window.innerWidth <= 760);
+  document.body.classList.toggle('modo-rapido', id === 'rapido' && window.innerWidth <= 760 && papelAtual() === 'vendedor');
   if (id === 'ranking') renderRankingPage();
   if (id === 'status' && typeof iniciarPaginaAtualizar === 'function') iniciarPaginaAtualizar();
   if (id === 'anuncio') renderAnuncio();
@@ -4690,27 +4888,8 @@ function atualizarBadges(){
   const n = DB.pedidos.filter(p => p.situacao === 'Pendente').length;
   const b = document.getElementById('badgePedidos');
   if (b){ b.textContent = n; b.style.display = n ? '' : 'none'; }
+  espelharBadgePedidos();
 }
-
-/* ---------- Modo TV (só gerencial): troca de página a cada 20 s ---------- */
-let tvTimer = null;
-const TV_PAGINAS = ['painel','ranking','meta','graficos'];
-function entrarModoTV(){
-  document.body.classList.add('modo-tv');
-  let i = 0;
-  const passo = () => { ativarAba(TV_PAGINAS[i % TV_PAGINAS.length], { semScroll:true }); i++; };
-  passo(); tvTimer = setInterval(passo, 20000);
-  try { document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); } catch(e){}
-}
-function sairModoTV(){
-  document.body.classList.remove('modo-tv');
-  clearInterval(tvTimer); tvTimer = null;
-  try { if (document.fullscreenElement) document.exitFullscreen(); } catch(e){}
-}
-document.getElementById('tvBtn').addEventListener('click', entrarModoTV);
-document.getElementById('tvSairBtn').addEventListener('click', sairModoTV);
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tvTimer) sairModoTV(); });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && tvTimer) sairModoTV(); });
 
 /* ---------- Render geral ---------- */
 
@@ -6284,13 +6463,12 @@ async function iniciar(){
   if (window.__usouCache) ressincronizar();
   aplicarNavPerfil();
   aplicarCoresGraficos();
-  { const h = location.hash.replace('#',''); ativarAba(h || ((USUARIO_ATUAL && USUARIO_ATUAL.papel === 'vendedor' && window.innerWidth <= 760) ? 'rapido' : 'painel'), { semScroll:true }); }
+  { const h = location.hash.replace('#',''); ativarAba(h || ((USUARIO_ATUAL && (USUARIO_ATUAL.papel === 'vendedor' || USUARIO_ATUAL.papel === 'gerencial')) ? 'rapido' : 'painel'), { semScroll:true }); }
   const labelUsuario = document.getElementById('usuarioLogadoLabel');
   const nomeEl = document.getElementById('usuarioNome'); if (nomeEl && USUARIO_ATUAL) nomeEl.textContent = USUARIO_ATUAL.nome || 'Gerencial';
   if (USUARIO_ATUAL && USUARIO_ATUAL.papel === 'gerencial'){
     document.getElementById('debugBtn').style.display = '';
     document.getElementById('parcialBtn').style.display = '';
-    document.getElementById('tvBtn').style.display = '';
   }
   atualizarSeletorUnidade();
 }

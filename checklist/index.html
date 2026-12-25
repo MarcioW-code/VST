@@ -16,6 +16,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/vst-theme.css">
+<script src="../assets/auth.js"></script>
 <style>
   :root{
     --bg:#F5F7F6; --surface:#FFFFFF; --ink:#151A17; --muted:#667069; --border:#C9D1CC;
@@ -1841,10 +1842,11 @@ function popularParceirosIndiretos(equipe, parceiros){
 }
 /* A lista vem da aba "Parceiros" da planilha (adicionar/remover lá). Reserva: última lista salva ou a lista embutida. */
 function aplicarConsultores(equipe, parceiros){
+  const ini0 = document.getElementById('inicioConsultor'), escolhido = ini0 ? ini0.value : '';   // guarda ANTES de refazer as listas (refazer volta ao 1º nome)
   popularParceirosIndiretos(equipe, parceiros);
   const m = document.getElementById('consultorNome'), f = document.getElementById('fxConsultorNome'), ini = document.getElementById('inicioConsultor');
   [m, f].forEach(sel => { if(sel && sel.dataset.sel){ const ok = Array.from(sel.options).some(o => o.value === sel.dataset.sel); if(ok) sel.value = sel.dataset.sel; } });
-  if(ini && m){ const atual = ini.value; ini.innerHTML = m.innerHTML; if(atual && Array.from(ini.options).some(o => o.value === atual)) ini.value = atual; else ini.selectedIndex = 0; ini.dispatchEvent(new Event('change', {bubbles:true})); }
+  if(ini && m){ const atual = escolhido; ini.innerHTML = m.innerHTML; if(atual && Array.from(ini.options).some(o => o.value === atual)) ini.value = atual; else ini.selectedIndex = 0; ini.dispatchEvent(new Event('change', {bubbles:true})); }
 }
 (function(){
   let c = null; try{ c = JSON.parse(localStorage.getItem(CHAVE_CONSULTORES) || 'null'); }catch(e){}
@@ -5654,7 +5656,6 @@ html[data-tema="dark"] .x-repetir, html[data-tema="dark"] .x-top-plano{ color:#F
   window.addEventListener('load', function(){ (window.requestIdleCallback || function(f){ setTimeout(f, 800); })(carregar); });
 })();
 </script>
-<script src="../assets/auth.js"></script>
 <script src="../assets/vst-bar.js"></script>
 </body>
 </html>
