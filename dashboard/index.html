@@ -1116,6 +1116,38 @@ body.modo-rapido .layout{ gap:0; }
 @keyframes festaCai{ to{ transform:translateY(110vh) rotate(720deg); } }
 @keyframes festaIn{ from{ opacity:0; } } @keyframes festaPop{ from{ transform:scale(.6); opacity:0; } }
 @media (prefers-reduced-motion:reduce){ .festa i{ display:none; } .festa-card{ animation:none; } }
+
+/* ===== melhorias visuais v2 ===== */
+.rp-hero{ display:flex; align-items:flex-end; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:12px; }
+.rp-hero small{ display:block; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-mid); }
+.rp-hero b{ display:block; font:800 clamp(30px,8vw,40px)/1.05 'Sora','Inter',sans-serif; color:var(--ink-high); letter-spacing:-.02em; }
+.rp-hero .h2{ display:flex; gap:6px; flex-wrap:wrap; }
+.rp-hero .h2 span{ font-size:12px; font-weight:700; padding:4px 10px; border-radius:99px; background:rgba(var(--w),.07); color:var(--ink-mid); }
+.rp-hero .h2 .up{ background:rgba(31,208,138,.16); color:var(--signal-green); }
+html[data-tema="claro"] .rp-hero .h2 .up{ color:#0B6B3F; background:#E4F5EB; }
+.rk-var{ display:inline-flex; align-items:center; gap:3px; font-size:11px; font-weight:800; margin-left:8px; vertical-align:middle; }
+.rk-var.sobe{ color:var(--signal-green); } .rk-var.desce{ color:var(--signal-coral); } .rk-var.igual{ color:var(--ink-low); font-weight:700; }
+html[data-tema="claro"] .rk-var.sobe{ color:#0B6B3F; } html[data-tema="claro"] .rk-var.desce{ color:#B0102A; }
+/* entrada suave (sem JS) */
+@starting-style{ .festa-card{ opacity:0; transform:translateY(14px) scale(.97); } }
+.festa-card{ transition:opacity .25s ease, transform .25s ease; }
+.rp-card,.panel.glass{ transition:opacity .25s ease, transform .25s ease; }
+@starting-style{ .rp-card{ opacity:0; transform:translateY(8px); } }
+@media (prefers-reduced-motion:reduce){ .festa-card,.rp-card,.panel.glass{ transition:none; } }
+/* transição entre abas (View Transitions, quando o navegador suporta) */
+::view-transition-old(root),::view-transition-new(root){ animation-duration:.18s; }
+@media (prefers-reduced-motion:reduce){ ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){ animation:none !important; } }
+/* tabelas viram cartões no celular */
+@media (max-width:700px){
+  table.tab-cartao{ min-width:0 !important; width:100% !important; display:block; }
+  table.tab-cartao thead{ display:none; }
+  table.tab-cartao tbody{ display:block; }
+  table.tab-cartao tr{ display:block; margin:0 0 10px; padding:10px 12px; border-radius:var(--radius-md,12px); background:rgba(var(--w),.04); border:1px solid var(--line); }
+  table.tab-cartao td{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:5px 0 !important; border:0 !important; text-align:right !important; max-width:none !important; background:transparent !important; box-shadow:none !important; }
+  table.tab-cartao td::before{ content:attr(data-label); flex:none; font-size:11px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-mid); text-align:left; }
+  table.tab-cartao td:not([data-label])::before{ display:none; }
+  table.tab-cartao td.cliente{ font-weight:700; }
+}
 </style>
 </head>
 <body>
@@ -4277,6 +4309,7 @@ function renderRapidoGeral(wrap){
 
     <div class="glass rp-card">
       <div class="rp-com-cab"><h3>🏢 Escritório</h3><span class="mm-sel ${pctE >= 1 ? 'ok' : 'trava'}">Faixa ${faixaE}</span></div>
+      <div class="rp-hero"><div><small>Vendido no mês</small><b>${fmtReaisCompacto(E.vendido)}</b></div><div class="h2">${E.hoje > 0 ? `<span class="up">▲ ${fmtReaisCompacto(E.hoje)} hoje</span>` : '<span>Sem vendas hoje</span>'}<span>${Math.round(pctE*100)}% da meta</span></div></div>
       <div class="rp-meta">
         <div class="mm-anel" style="--a:${Math.min(pctEA,1)*100};--p:${Math.min(pctE,1)*100}"><b>${Math.round(pctE*100)}%<small>da meta</small></b></div>
         <div class="rp-nums">
@@ -4372,6 +4405,7 @@ function renderRapido(){
   wrap.innerHTML = chips + `
     <div class="rp-top">${avatarHtml(vendedorEmFoco,'rp')}<div class="rp-nome"><b>${ehGer ? esc(vendedorEmFoco) : 'Olá, ' + esc(String(vendedorEmFoco).split(' ')[0]) + '!'}</b><span>${sub}</span></div><a class="rp-btn rp-hub" href="../" title="Voltar ao hub" style="display:inline-flex;align-items:center;text-decoration:none">←</a><button class="rp-btn" data-rpir="meumes">Detalhes ›</button></div>
     <div class="glass rp-card">
+      <div class="rp-hero"><div><small>Vendido no mês</small><b>${fmtReaisCompacto(c.receitaP)}</b></div><div class="h2">${hs.vendidoHoje > 0 ? `<span class="up">▲ ${fmtReaisCompacto(hs.vendidoHoje)} hoje</span>` : '<span>Sem vendas hoje</span>'}<span>${Math.round(pctP*100)}% da meta</span></div></div>
       <div class="rp-meta">
         <div class="mm-anel" style="--a:${Math.min(pctA,1)*100};--p:${Math.min(pctP,1)*100}"><b>${Math.round(pctP*100)}%<small>da meta</small></b></div>
         <div class="rp-nums">
@@ -4549,6 +4583,44 @@ function dadosRanking(){
   const m = RK_METRICAS[rkMetrica];
   return Object.entries(porNome).map(([nome, l]) => ({ nome, valor: m.f(l), pedidos: l.length })).sort((a,b) => b.valor - a.valor);
 }
+function comTransicao(fn){
+  try{ if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches){ document.startViewTransition(fn); return; } }catch(e){}
+  fn();
+}
+/* rotula as células das tabelas (data-label) para virarem cartões no celular */
+(function(){
+  function rotular(){
+    document.querySelectorAll('table.pedidos-tabela, table.ind-tab').forEach(t => {
+      const ths = Array.from(t.querySelectorAll('thead th')).map(th => (th.textContent || '').replace(/[▲▼↑↓]/g,'').trim());
+      if (!ths.length) return;
+      t.classList.add('tab-cartao');
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        const tds = tr.children; if (tds.length !== ths.length) return;
+        for (let i = 0; i < tds.length; i++) if (!tds[i].hasAttribute('data-label') && ths[i]) tds[i].setAttribute('data-label', ths[i]);
+      });
+    });
+  }
+  let tm = null;
+  const obs = new MutationObserver(() => { clearTimeout(tm); tm = setTimeout(rotular, 120); });
+  const start = () => { obs.observe(document.body, { childList:true, subtree:true }); rotular(); };
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+})();
+function posicoesOntem(){
+  const hoje0 = new Date(); hoje0.setHours(0,0,0,0);
+  const dia = dt => { if (!dt) return null; const d = new Date(dt); d.setHours(0,0,0,0); return d.getTime(); };
+  const base = (DB.pedidosTodos || DB.pedidos).filter(p => p.situacao !== 'Cancelado' && dia(p.dataVenda) !== hoje0.getTime() && (!competenciaSelecionada || competenciaEfetiva(p) === competenciaSelecionada));
+  const por = {}; base.forEach(p => { (por[p.vendedor] = por[p.vendedor] || []).push(p); });
+  const m = RK_METRICAS[rkMetrica];
+  const ord = Object.entries(por).map(([n, l]) => ({ n, v: m.f(l) })).sort((a,b) => b.v - a.v);
+  const pos = {}; ord.forEach((x,i) => pos[x.n] = i + 1); return pos;
+}
+function setaRanking(nome, i, ontem){
+  const o = ontem[nome]; if (!o) return '';
+  const d = o - (i + 1);
+  if (d > 0) return `<span class="rk-var sobe" title="Subiu ${d} desde ontem">▲ ${d}</span>`;
+  if (d < 0) return `<span class="rk-var desce" title="Desceu ${-d} desde ontem">▼ ${-d}</span>`;
+  return '';
+}
 function renderRankingPage(){
   const wrap = document.getElementById('rankingWrap');
   if (!wrap) return;
@@ -4560,17 +4632,18 @@ function renderRankingPage(){
   const ini = n => n.trim().slice(0,1).toUpperCase();
   const pod = (it, pos) => it ? `<div class="rk-pod p${pos}"><div class="rk-coroa">${['','🥇','🥈','🥉'][pos]}</div><div class="rk-avatar">${FOTOS[it.nome] ? `<img src="${FOTOS[it.nome]}" alt="${esc(it.nome)}">` : esc(ini(it.nome))}</div><div class="rk-nome">${esc(it.nome)}${it.nome===eu?' (você)':''}</div><div class="rk-valor">${m.fmt(it.valor)}</div><div class="rk-sub">${papelDoNome(it.nome)} · ${it.pedidos} pedido${it.pedidos===1?'':'s'}</div></div>` : '<div></div>';
   const max = lista[0].valor || 1;
+  let ontemPos = {}; try{ ontemPos = posicoesOntem(); }catch(e){}
   wrap.innerHTML = `
     <div class="rk-chips">${chips}</div>
     <div class="rk-podio">${pod(lista[1],2)}${pod(lista[0],1)}${pod(lista[2],3)}</div>
     <div class="rk-lista">${lista.map((it,i) => `
       <div class="rk-row ${it.nome===eu?'eu':''}"><div class="rk-pos">${i+1}º</div>
-        <div><div class="n"><span class="com-foto">${avatarHtml(it.nome,'p')}${esc(it.nome)}</span><small>${papelDoNome(it.nome)}</small></div><div class="barra"><i style="width:${(it.valor/max*100).toFixed(1)}%"></i></div></div>
+        <div><div class="n"><span class="com-foto">${avatarHtml(it.nome,'p')}${esc(it.nome)}${setaRanking(it.nome, i, ontemPos)}</span><small>${papelDoNome(it.nome)}</small></div><div class="barra"><i style="width:${(it.valor/max*100).toFixed(1)}%"></i></div></div>
         <div class="v">${m.fmt(it.valor)}</div></div>`).join('')}</div>`;
   bindRk(wrap);
 }
 function bindRk(wrap){
-  wrap.querySelectorAll('[data-rk]').forEach(b => b.addEventListener('click', () => { rkMetrica = b.dataset.rk; renderRankingPage(); }));
+  wrap.querySelectorAll('[data-rk]').forEach(b => b.addEventListener('click', () => { rkMetrica = b.dataset.rk; comTransicao(renderRankingPage); }));
 }
 function renderRankingMini(){
   const el = document.getElementById('rankingMini');
@@ -5760,9 +5833,14 @@ function aliancaInterpretar(linhas){
 const chaveAli = x => String(x.numero).trim() + '|' + String(x.indicador).trim().toLowerCase();
 function aliancaComparar(itens, salvos){
   const idx = {}; salvos.forEach(s => { idx[chaveAli(s)] = s; });
+  // vendas lançadas pelo checklist "fora da regional" (Nº provisório PRE-...): ao chegar o Nº real, o servidor concilia por CNPJ + indicador
+  const fam = ind => { const t = semAcento(ind).toLowerCase(); return t.indexOf('tt') === 0 ? 'tt' : t; };
+  const kPre = x => String(x.cnpj || '').replace(/\D/g, '') + '|' + fam(x.indicador);
+  const pre = {}; salvos.forEach(s => { if (/^PRE-/i.test(String(s.numero))) (pre[kPre(s)] = pre[kPre(s)] || []).push(s); });
   const r = { novos: [], alterados: [], iguais: [] };
   itens.forEach(it => {
-    const s = idx[chaveAli(it)];
+    let s = idx[chaveAli(it)];
+    if (!s && pre[kPre(it)] && pre[kPre(it)].length){ r.alterados.push({ it, antes: pre[kPre(it)].shift() }); return; }
     if (!s){ r.novos.push(it); return; }
     const mudou = s.fila !== it.fila || s.etapa !== it.etapa || s.status !== it.status || s.situacao !== it.situacao || (s.dataInst || '') !== (it.dataInst || '') ||
       (s.vinculo || '') !== (it.vinculo || '') || Number(s.qtd) !== Number(it.qtd) || Math.abs(Number(s.receita) - Number(it.receita)) > 0.004;

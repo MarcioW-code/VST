@@ -380,6 +380,9 @@ body{
   .revelacao-foto-placeholder{ font-size:64px; } .revelacao-nome{ font-size:38px; } .revelacao-valor{ font-size:28px; }
   .balao{ width:26px; height:33px; }
 }
+/* anti burn-in: desloca o layout alguns pixels de tempos em tempos */
+.app{ transition:transform 3s ease; }
+@media (prefers-reduced-motion:reduce){ .app{ transition:none; } }
 </style>
 </head>
 <body>
@@ -1209,6 +1212,12 @@ atualizarRelogio();
 sincronizar();
 setInterval(sincronizar, INTERVALO_ATUALIZACAO_MS);
 setTimeout(() => location.reload(), INTERVALO_RECARGA_PAGINA_MS);
+
+/* anti burn-in: a cada 4 minutos move o layout até 6 px (invisível a distância) */
+(function(){
+  const pos=[[0,0],[5,3],[-5,4],[4,-4],[-4,-3]]; let k=0;
+  setInterval(()=>{ k=(k+1)%pos.length; const ap=document.querySelector('.app'); if(ap) ap.style.transform = k===0 ? '' : 'translate('+pos[k][0]+'px,'+pos[k][1]+'px)'; }, 4*60*1000);
+})();
 </script>
 <a href="../" title="Voltar ao hub" style="position:fixed;left:10px;bottom:10px;z-index:50;padding:6px 12px;border-radius:99px;background:rgba(0,0,0,.45);color:#fff;font:600 12px system-ui,sans-serif;text-decoration:none;opacity:.55">🏠 Hub</a>
 </body>
