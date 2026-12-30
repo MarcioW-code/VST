@@ -948,6 +948,8 @@ html.fr-on.fr-sucesso body{ overflow:auto; height:auto; }
 .fr-body{ padding:16px 18px 20px; display:grid; grid-template-columns:1fr 1fr; gap:14px 14px; }
 .fr-body-1{ grid-template-columns:1fr; }
 .fr-body .field.full{ grid-column:1 / -1; }
+.fr-drop{ display:block; border:1.5px dashed #D5B3B9; background:#FFF8F9; color:var(--ink); border-radius:10px; padding:14px 12px; text-align:center; font-size:13.5px; cursor:pointer; }
+.fr-drop strong{ color:var(--brand-dark); }
 .fr-aviso-uf{ grid-column:1 / -1; background:#FFF6E0; border:1px solid #F0D58A; color:#6B4B00; border-radius:10px; padding:10px 12px; font-size:13px; line-height:1.4; }
 .fr-erro-geral{ display:none; background:#FDEDEB; border:1px solid #F3B6B0; color:#9B1C12; border-radius:10px; padding:10px 12px; font-size:13.5px; margin-bottom:12px; font-weight:600; }
 .fr-erro-geral.show{ display:block; }
@@ -1645,6 +1647,10 @@ html.fr-on.fr-sucesso body{ overflow:auto; height:auto; }
     <section class="fr-sec">
       <div class="fr-head"><h2>Dados da empresa</h2><span>01</span></div>
       <div class="fr-body">
+        <div class="field full fr-cartao"><label>Cartão CNPJ da Receita <span class="opt" style="font-weight:500;color:var(--muted);font-size:11.5px">(opcional · preenche a empresa sozinho)</span></label>
+          <label class="fr-drop" for="frCartao"><strong>Toque para escolher</strong> o PDF do Cartão CNPJ</label>
+          <input type="file" id="frCartao" accept="application/pdf" hidden>
+          <span id="frCartaoStatus" style="font-size:12px;display:none;margin-top:2px"></span></div>
         <div class="field full" data-fr-req><label>Razão social <span class="star">*</span></label>
           <input type="text" id="frRazao" placeholder="Razão social da empresa" autocomplete="off"><span class="error-msg">Informe a razão social.</span></div>
         <div class="field" data-fr-req><label>CNPJ <span class="star">*</span></label>
@@ -5913,7 +5919,7 @@ const FR_GEN = (function(){
   const $ = id => document.getElementById(id), root = document.documentElement;
   const UFS_REG = ['RS', 'SC', 'PR'];
   const TIPOS = [['PORTABILIDADE', 'Portabilidade'], ['NOVO', 'Novo'], ['INCREMENTO', 'Incremento'], ['RENOVAÇÃO', 'Renovação'], ['TT', 'TT']];
-  const CHIPS = [['FISICO', 'Físico'], ['ESIM', 'eSIM'], ['ECHIP', 'eChip']];
+  const CHIPS = [['FISICO', 'Físico'], ['ESIM', 'eSIM']];
   const COM_CEDENTE = ['PORTABILIDADE', 'TT'];
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || '').trim());
   const dig = v => String(v || '').replace(/\D/g, '');
@@ -5950,6 +5956,25 @@ const FR_GEN = (function(){
   /* ---------- máscaras ---------- */
   function mascarar(id, fn){ const el = $(id); el.addEventListener('input', () => { const p = el.selectionStart, a = el.value.length; el.value = fn(el.value); if(document.activeElement === el && p != null && p >= a){ try{ el.setSelectionRange(el.value.length, el.value.length); }catch(e){} } }); }
   mascarar('frCnpj', maskCnpj); mascarar('frTel', maskPhone);
+  /* igual ao formato VST: ao digitar um CNPJ válido, puxa os dados de pedidos anteriores desse cliente */
+  const MAPA_CLI = { razaoSocial: 'frRazao', uf: 'frUf', respNome: 'frResp', email: 'frEmail', telefone: 'frTel' };
+  let ultimoCnpj = '';
+  $('frCnpj').addEventListener('input', () => {
+    const d = dig($('frCnpj').value);
+    if(d.length !== 14){ ultimoCnpj = ''; const h = $('frCnpj').parentNode.querySelector('.field-hint'); if(h){ h.style.display = 'none'; h.textContent = ''; } return; }
+    if(!cnpjValido($('frCnpj').value) || ultimoCnpj === d) return;
+    ultimoCnpj = d;
+    try{ preencherClientePorCnpj($('frCnpj'), MAPA_CLI).then(() => { $('frTel').value = maskPhone($('frTel').value); atualizarAvisoUf(); }); }catch(e){}
+  });
+  /* Cartão CNPJ da Receita (PDF): preenche razão social, CNPJ e UF sozinho */
+  $('frCartao').addEventListener('change', async ev => {
+    const arq = ev.target.files && ev.target.files[0]; ev.target.value = '';
+    if(!arq) return;
+    $('frCnpj').value = ''; ultimoCnpj = '';
+    await lerComprovanteCnpjPdf(arq, 'frRazao', 'frCnpj', 'frUf', 'frCartaoStatus', () => { atualizarAvisoUf(); }, { respNome: 'frResp', email: 'frEmail', telefone: 'frTel' });
+    ultimoCnpj = dig($('frCnpj').value); $('frCnpj').value = maskCnpj($('frCnpj').value);
+    setTimeout(() => { $('frTel').value = maskPhone($('frTel').value); }, 2500);
+  });
   const dinheiro = v => { v = String(v || '').replace(/[^\d,\.]/g, ''); return v; };
   function numValor(v){ v = String(v || '').trim(); if(!v) return NaN; if(v.indexOf(',') >= 0) v = v.replace(/\./g, '').replace(',', '.'); return Number(v); }
 
@@ -5965,10 +5990,11 @@ const FR_GEN = (function(){
       '<div class="field full fr-f-tipo"><label>Tipo <span class="star">*</span></label>' + segHtml('fr-tipo', TIPOS) + '<span class="error-msg">Escolha o tipo da linha.</span></div>' +
       '<div class="field fr-f-num"><label><span class="fr-lbl-num">Número da linha</span> <span class="star fr-st-num">*</span></label><input type="tel" class="fr-numero" placeholder="(00) 00000-0000" inputmode="numeric" maxlength="15" autocomplete="off"><span class="error-msg">Informe o número com DDD.</span></div>' +
       '<div class="field fr-f-op"><label>Operadora de origem <span class="star fr-st-op">*</span></label><input type="text" class="fr-oper" list="frOperadoras" placeholder="Ex.: Tim" autocomplete="off">' + segHtml('fr-perfil', [['PF', 'PF'], ['PJ', 'PJ']]) + '<span class="error-msg">Informe a operadora.</span></div>' +
-      '<div class="field fr-f-plano"><label>Plano contratado <span class="star">*</span></label><input type="text" class="fr-plano" placeholder="Ex.: Pós 100GB" autocomplete="off"><span class="error-msg">Informe o plano.</span></div>' +
+      '<div class="field fr-f-plano"><label>Plano contratado <span class="star">*</span></label><select class="fr-plano-sel"></select><input type="text" class="fr-plano" placeholder="Digite o plano" autocomplete="off" hidden><span class="error-msg">Escolha o plano.</span></div>' +
       '<div class="field fr-f-valor"><label>Mensalidade (R$) <span class="star">*</span></label><input type="text" class="fr-valor" placeholder="89,99" inputmode="decimal" autocomplete="off"><span class="error-msg">Informe a mensalidade.</span></div>' +
       '<div class="field fr-f-chip"><label>Chip</label>' + segHtml('fr-chip', CHIPS) + '</div>' +
       '<div class="field fr-f-ap"><label>Modelo do aparelho <span class="opt" style="font-weight:500;color:var(--muted);font-size:11.5px">(se tiver)</span></label><input type="text" class="fr-aparelho" placeholder="Ex.: iPhone 15 128GB" autocomplete="off"></div>' +
+      '<div class="field full fr-f-pessoa" hidden><label>A portabilidade é de pessoa física ou jurídica? <span class="star">*</span></label>' + segHtml('fr-pessoa', [['PF', 'Portabilidade PF'], ['PJ', 'Portabilidade PJ']]) + '<span class="fr-dica" style="font-size:12px;color:var(--muted)">Na PJ o cedente é a própria empresa, não precisa dos dados do cedente.</span><span class="error-msg">Informe se é PF ou PJ.</span></div>' +
       '<div class="fr-ced" hidden><div class="fr-ced-t">Dados do cedente da linha</div>' +
       '<div class="field full fr-f-cn"><label>Nome do cedente <span class="star">*</span></label><input type="text" class="fr-cnome" placeholder="Nome completo" autocomplete="off"><span class="error-msg">Informe o nome do cedente.</span></div>' +
       '<div class="field fr-f-cc"><label>CPF do cedente <span class="star">*</span></label><input type="text" class="fr-ccpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14" autocomplete="off"><span class="error-msg">Informe um CPF válido.</span></div>' +
@@ -5976,16 +6002,37 @@ const FR_GEN = (function(){
       '</div></div></div>';
   }
   const q = (c, s) => c.querySelector(s);
+  /* planos: a mesma lista do formato VST (vem da planilha de planos), conforme o tipo da linha */
+  const TIPO_VST = { 'PORTABILIDADE': 'Portabilidade', 'NOVO': 'Novo', 'INCREMENTO': 'Incremento', 'RENOVAÇÃO': 'Renovação', 'TT': 'TT PJ/PF' };
+  function planoDe(c){ const sel = q(c, '.fr-plano-sel'); return sel.value === '__outro' ? q(c, '.fr-plano').value.trim() : sel.value; }
+  function popularPlanos(c){
+    const sel = q(c, '.fr-plano-sel'), t = tipoDe(c), atual = sel.value;
+    sel.innerHTML = '';
+    const add = (v, txt, valor) => { const o = document.createElement('option'); o.value = v; o.textContent = txt; if(valor) o.dataset.valor = valor; sel.appendChild(o); return o; };
+    if(!t){ const o = add('', 'Escolha o tipo da linha primeiro'); o.disabled = true; sel.value = ''; return; }
+    const o0 = add('', 'Selecione o plano'); o0.disabled = true;
+    planosParaTipo(TIPO_VST[t]).forEach(p => add(p.plano, p.plano + ' · R$ ' + p.valor, p.valor));
+    add('__outro', 'Outro plano (digitar)');
+    sel.value = Array.from(sel.options).some(o => o.value === atual && !o.disabled) ? atual : '';
+  }
   function segGet(box){ const b = box.querySelector('button.on'); return b ? b.dataset.v : ''; }
   function segSet(box, v){ Array.from(box.children).forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
   function tipoDe(c){ return segGet(q(c, '.fr-tipo')); }
+  function pessoaDe(c){ return segGet(q(c, '.fr-pessoa')); }
+  function cedOn(c){ const t = tipoDe(c); return t === 'TT' || (t === 'PORTABILIDADE' && pessoaDe(c) === 'PF'); }
+  function aplicarCed(c){
+    const t = tipoDe(c);
+    q(c, '.fr-f-pessoa').hidden = t !== 'PORTABILIDADE';
+    q(c, '.fr-ced').hidden = !cedOn(c);
+  }
   function aplicarTipo(c){
     const t = tipoDe(c), novo = t === 'NOVO', ced = COM_CEDENTE.includes(t);
     q(c, '.fr-lbl-num').textContent = novo ? 'Número (se já tiver)' : 'Número da linha';
     q(c, '.fr-st-num').style.display = novo ? 'none' : '';
     q(c, '.fr-f-op').hidden = novo || !t;
     q(c, '.fr-st-op').style.display = ced ? '' : 'none';
-    q(c, '.fr-ced').hidden = !ced;
+    aplicarCed(c);
+    popularPlanos(c);
     if(!c.dataset.opTocado && (t === 'INCREMENTO' || t === 'RENOVAÇÃO')){ q(c, '.fr-oper').value = 'Claro'; segSet(q(c, '.fr-perfil'), 'PJ'); }
     if(!segGet(q(c, '.fr-perfil'))) segSet(q(c, '.fr-perfil'), t === 'INCREMENTO' || t === 'RENOVAÇÃO' ? 'PJ' : 'PF');
     if(!c.dataset.chipTocado && !segGet(q(c, '.fr-chip')) && (t === 'PORTABILIDADE' || t === 'NOVO')) segSet(q(c, '.fr-chip'), 'FISICO');
@@ -5996,13 +6043,20 @@ const FR_GEN = (function(){
     const d = document.createElement('div'); d.innerHTML = linhaHtml(seq); const c = d.firstElementChild; lista.appendChild(c);
     mascarar0(q(c, '.fr-numero'), maskPhone); mascarar0(q(c, '.fr-ccpf'), maskCpf);
     q(c, '.fr-valor').addEventListener('input', e => { e.target.value = dinheiro(e.target.value); });
+    const selP = q(c, '.fr-plano-sel');
+    ['mousedown', 'focus'].forEach(ev => selP.addEventListener(ev, () => { const t = tipoDe(c); if(t && selP.options.length !== planosParaTipo(TIPO_VST[t]).length + 2) popularPlanos(c); }));   // a lista da planilha pode chegar depois
+    selP.addEventListener('change', () => {
+      const outro = selP.value === '__outro'; q(c, '.fr-plano').hidden = !outro;
+      const op = selP.selectedOptions[0]; if(!outro && op && op.dataset.valor){ q(c, '.fr-valor').value = op.dataset.valor; const f = q(c, '.fr-f-valor'); if(f) f.classList.remove('error'); }
+    });
     q(c, '.fr-oper').addEventListener('input', () => { c.dataset.opTocado = '1'; });
     c.addEventListener('click', ev => {
       const b = ev.target.closest('.fr-seg button'); if(b){
-        const box = b.parentNode; const novoV = (b.classList.contains('on') && !box.classList.contains('fr-tipo') && !box.classList.contains('fr-perfil')) ? '' : b.dataset.v;
+        const box = b.parentNode; const novoV = (b.classList.contains('on') && !box.classList.contains('fr-tipo') && !box.classList.contains('fr-perfil') && !box.classList.contains('fr-pessoa')) ? '' : b.dataset.v;
         segSet(box, novoV);
         if(box.classList.contains('fr-tipo')) aplicarTipo(c);
         if(box.classList.contains('fr-perfil')) c.dataset.opTocado = '1';
+        if(box.classList.contains('fr-pessoa')){ aplicarCed(c); segSet(q(c, '.fr-perfil'), novoV); c.dataset.opTocado = '1'; }
         if(box.classList.contains('fr-chip')) c.dataset.chipTocado = '1';
         const f = box.closest('.field'); if(f) f.classList.remove('error');
         return;
@@ -6012,7 +6066,9 @@ const FR_GEN = (function(){
     c.addEventListener('input', ev => { const f = ev.target.closest('.field'); if(f) f.classList.remove('error'); });
     if(modelo){
       segSet(q(c, '.fr-tipo'), tipoDe(modelo)); aplicarTipo(c);
-      ['.fr-oper', '.fr-plano', '.fr-valor', '.fr-aparelho', '.fr-cnome', '.fr-ccpf', '.fr-cemail'].forEach(s => { q(c, s).value = q(modelo, s).value; });
+      ['.fr-oper', '.fr-valor', '.fr-aparelho', '.fr-cnome', '.fr-ccpf', '.fr-cemail'].forEach(s => { q(c, s).value = q(modelo, s).value; });
+      popularPlanos(c); q(c, '.fr-plano-sel').value = q(modelo, '.fr-plano-sel').value; q(c, '.fr-plano').value = q(modelo, '.fr-plano').value; q(c, '.fr-plano').hidden = q(c, '.fr-plano-sel').value !== '__outro';
+      segSet(q(c, '.fr-pessoa'), pessoaDe(modelo)); aplicarCed(c);
       segSet(q(c, '.fr-perfil'), segGet(q(modelo, '.fr-perfil'))); segSet(q(c, '.fr-chip'), segGet(q(modelo, '.fr-chip')));
       c.dataset.opTocado = '1';
     } else aplicarTipo(c);
@@ -6027,12 +6083,12 @@ const FR_GEN = (function(){
   function coletar(){
     const linhas = Array.from(lista.children).map(c => {
       const t = tipoDe(c), oper = q(c, '.fr-oper').value.trim(), perfil = segGet(q(c, '.fr-perfil'));
-      const ced = COM_CEDENTE.includes(t) ? { nome: q(c, '.fr-cnome').value.trim(), cpf: q(c, '.fr-ccpf').value.trim(), email: q(c, '.fr-cemail').value.trim() } : null;
+      const ced = cedOn(c) ? { nome: q(c, '.fr-cnome').value.trim(), cpf: q(c, '.fr-ccpf').value.trim(), email: q(c, '.fr-cemail').value.trim() } : null;
       return { tipo: t, numero: q(c, '.fr-numero').value.trim(), operadora: (t === 'NOVO' || !oper) ? '' : oper + (perfil ? ' ' + perfil : ''),
-        plano: q(c, '.fr-plano').value.trim(), valor: numValor(q(c, '.fr-valor').value), chip: segGet(q(c, '.fr-chip')), aparelho: q(c, '.fr-aparelho').value.trim(), cedente: ced };
+        plano: planoDe(c), valor: numValor(q(c, '.fr-valor').value), chip: segGet(q(c, '.fr-chip')), aparelho: q(c, '.fr-aparelho').value.trim(), cedente: ced };
     });
     return { razaoSocial: $('frRazao').value.trim(), cnpj: $('frCnpj').value.trim(), uf: $('frUf').value, respNome: $('frResp').value.trim(),
-      telefone: $('frTel').value.trim(), email: $('frEmail').value.trim(), linhas };
+      telefone: maskPhone($('frTel').value.trim()), email: $('frEmail').value.trim(), linhas };
   }
   function marca(el, ruim){ const f = el.closest('.field'); if(f) f.classList.toggle('error', !!ruim); return !!ruim; }
   function validar(){
@@ -6045,12 +6101,13 @@ const FR_GEN = (function(){
     m($('frTel'), dig($('frTel').value).length < 10);
     m($('frEmail'), !emailOk($('frEmail').value));
     Array.from(lista.children).forEach(c => {
-      const t = tipoDe(c), ced = COM_CEDENTE.includes(t);
+      const t = tipoDe(c), ced = cedOn(c);
       m(q(c, '.fr-tipo'), !t);
+      if(t === 'PORTABILIDADE') m(q(c, '.fr-pessoa'), !pessoaDe(c));
       if(t){
         const n = dig(q(c, '.fr-numero').value); m(q(c, '.fr-numero'), (t !== 'NOVO' || n.length) && n.length < 10);
-        if(ced) m(q(c, '.fr-oper'), !q(c, '.fr-oper').value.trim());
-        m(q(c, '.fr-plano'), !q(c, '.fr-plano').value.trim());
+        if(COM_CEDENTE.includes(t)) m(q(c, '.fr-oper'), !q(c, '.fr-oper').value.trim());
+        m(q(c, '.fr-plano-sel'), !planoDe(c));
         m(q(c, '.fr-valor'), !(numValor(q(c, '.fr-valor').value) > 0));
         if(ced){ m(q(c, '.fr-cnome'), !q(c, '.fr-cnome').value.trim()); m(q(c, '.fr-ccpf'), !cpfValidoV2(q(c, '.fr-ccpf').value)); m(q(c, '.fr-cemail'), !emailOk(q(c, '.fr-cemail').value)); }
       }
@@ -6119,7 +6176,8 @@ const FR_GEN = (function(){
   $('frBaixarDeNovo').addEventListener('click', () => baixar(ultimo));
   function limpar(){
     ['frRazao', 'frCnpj', 'frResp', 'frTel', 'frEmail'].forEach(id => { $(id).value = ''; });
-    $('frUf').selectedIndex = 0; $('frConf').checked = false; envioId = ''; ultimo = [];
+    $('frUf').selectedIndex = 0; $('frConf').checked = false; envioId = ''; ultimo = []; ultimoCnpj = '';
+    $('frCartaoStatus').style.display = 'none'; $('frCartaoStatus').textContent = '';
     lista.innerHTML = ''; seq = 0; addLinha();
     document.querySelectorAll('#panelFora .field.error').forEach(f => f.classList.remove('error'));
     $('frErroGeral').classList.remove('show'); $('frConfRow').classList.remove('error'); atualizarAvisoUf();
